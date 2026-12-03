@@ -226,23 +226,23 @@ a{color:inherit}
 /* stays */
 .stays h2{font:400 clamp(44px,5vw,76px)/.95 var(--sf);margin:12px 0 8px}
 .stays .lede{color:var(--mute);margin:0 0 28px;max-width:52ch}
-.sr{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,330px));gap:2.4vw;max-width:1280px}
+.sr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,290px));gap:2.4vw;max-width:1280px}
 .sc{position:relative;cursor:pointer;display:block}
-@media (min-width:821px){.sr2{grid-template-columns:repeat(2,minmax(0,440px))}.sr2 .sc .ph{aspect-ratio:4/3.4}}
+@media (min-width:821px){.sr2{grid-template-columns:repeat(2,minmax(0,320px))}.sr2 .sc .ph{aspect-ratio:4/3}}
 .sc input{position:absolute;opacity:0;pointer-events:none}
-.sc .ph{aspect-ratio:4/5;transition:outline-color .3s;outline:1.5px solid transparent;outline-offset:6px}
+.sc .ph{aspect-ratio:4/3;transition:outline-color .3s;outline:1.5px solid transparent;outline-offset:6px}
 .sc input:checked~.ph{outline:2px solid var(--acc);outline-offset:5px}
 .sc input:checked~.chk i{border-color:var(--acc)}
 .sc input:checked~.chk{color:var(--acc)}
 .sc input:focus-visible~.ph{outline-color:var(--acc)}
-.sc h3{font:400 30px/1.05 var(--sf);margin:16px 0 6px}
+.sc h3{font:400 26px/1.05 var(--sf);margin:14px 0 6px}
 .sc p{margin:0;font-size:14px;max-width:38ch}
 .has{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font:500 10.5px Archivo;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .chk{display:flex;align-items:center;gap:10px;margin-top:14px;font:500 13px Archivo}
 .chk i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center}
 .sc input:checked~.chk i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
-.chk b{font-weight:500}.chk b::after{content:"Vælg dette sted"}
-.sc input:checked~.chk b::after{content:"Her vil jeg sove"}
+.chk b{font-weight:500}.chk b::after{content:"Den kan jeg lide"}
+.sc input:checked~.chk b::after{content:"Den vil jeg gerne"}
 .swipe{display:none;font-size:13px;color:var(--mute);margin:10px 0 0}
 
 /* decide */
@@ -376,7 +376,7 @@ const R=[
   p:"Et loppemarked, der flytter rundt i landet og slår sig ned i den rå godshal på Godsbanen to weekender i vinteren. Over 65 private sælgere på hver sin stand, og reglerne er klare: kun brugte ting, intet nyt og intet hjemmelavet.",
   w:"Retro, industri, møbler, tøj, smykker og keramik",addr:"Karen Wegeners Gade 2, Aarhus C",h:"Lørdag og søndag 10–16",time:"2 timer lørdag, 1 time søndag",pay:"Kontanter og MobilePay. Café og toiletter i hallen. Entré 20 kr.",
   tip:"Vi tager en hurtig runde i hele hallen klokken 10, før vi køber noget. Søndag eftermiddag er tidspunktet at prutte, for så vil sælgerne helst ikke bære tingene hjem.",next:"37 min i bil til Randers"},
- {n:"Real Retro",t:"Randers",ll:[9.98313,56.48266],img:["realretro"],me:"Her bliver bagagerummet testet. Lampen må gerne sidde på dit skød hjem.",
+ {n:"Real Retro",t:"Randers",ll:[9.98313,56.48266],img:[],me:"Her bliver bagagerummet testet. Lampen må gerne sidde på dit skød hjem.",
   p:"Startede i 2015 med at lave lamper af gamle Nilfisk-støvsugere. I dag er det over 1.000 m² med keramik, glas, lamper, kunst og retromøbler, drevet af Christian. Kun brugte ting og intet tøj, så det er turens stop for hjemmet.",
   w:"Keramik, glas, lamper og retromøbler",addr:"Brombærvej 11, Randers NV",h:"Lørdag 10–15",time:"1 time og 45 min",pay:"Kort, MobilePay og kontanter",
   tip:"Nye ting kommer på deres Facebook mandag, onsdag og fredag, så vi kigger fredag aften. Er bilen fuld, holder de et stort møbel i 7 dage mod et depositum.",next:"34 min tilbage til Aarhus"},
@@ -390,13 +390,13 @@ const R=[
   tip:"Vi står ved døren 10.50. Der må kun være et vist antal inde ad gangen, og de bedste ting forsvinder først.",next:"15 min til Godsbanen og Habengut"}],
  season:{t:"Vinter i Aarhus",sun:"16.44",sunl:"Solnedgang lørdag 30. januar",items:[
   ["Fastelavnsboller","Sidst i januar har bagerierne dem. Vi henter morgenbrød hos La Cabra på Borggade søndag morgen.","s-cabra"],
-  ["Sauna om aftenen","Vælger vi Belle Guldsmeden, er der pool og sauna kun for voksne fra 17 til 22, og den er med i opholdet.","s-bellesauna"],
+  ["Et glas vin bagefter","Efter middagen finder vi en lille vinbar i Latinerkvarteret og deler et glas, før vi går hjem gennem de små gader."],
   ["Middag på Hærværk","Stearinlys, fåreskind og et menukort, Michelin-guiden har kåret som en af inspektørernes favoritter.","s-haervaerk"],
   ["Det pakker vi","Uldsokker, en stor mulepose og kontanter til loppemarkedet. Det er mørkt, når vi kører hjemmefra."]]},
  plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.30","Tilbage til Aarhus"],["15.10","Magpie Lane og Latinerkvarteret"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag på Hærværk"]]],
   ["Søndag",[["09.30","Morgenmad"],["10.50","Loppehuset i Højbjerg, vi står klar ved døren"],["12.35","Habengut igen, nu kan vi prutte"],["13.45","Vi kører hjem med et fyldt bagagerum"]]]],
  stays:[{n:"Villa Provence",img:"villaprovence",ll:[10.2095,56.1556],d:"Et fransk boutiquehotel i Latinerkvarteret med antikke møbler og en gårdhave af Tage Andersen. Vi får champagne og sover midt i byen.",has:["Champagne","Morgenmad","Midt i byen"]},
-  {n:"Belle Guldsmeden",img:"guldsmed",ll:[10.2135,56.1438],d:"Økologisk og roligt, med et orangeri med opvarmet pool og en sauna, der kun er for voksne om aftenen.",has:["Pool","Sauna","Morgenmad"]}]},
+  {n:"Belle Guldsmeden",img:"guldsmed",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
 
 {id:"skaane",no:"02",tone:"Sverige",n:"Skåne, slot og design",kick:"Rute 02 · Lund, Fjälkinge og Malmö",cover:"ockra2",panel:"ockra",
  short:"Svensk design i Lund, fransk brocante på landet og en nat på et slot.",
@@ -431,12 +431,12 @@ const R=[
   ["Semlesæson","Fastelavnstirsdag er 9. februar, så semlorne er overalt. Mannz Bageri i Lund vandt byens semla-test i 2026, og den ligger to minutter fra Zimmerdahl.","s-semla"],
   ["Valentinsmiddag","Vælger vi slottet, er der valentinsmenu med cava, toast Skagen, vildt og crème brûlée.","s-backdinner"],
   ["Gåtur ved søen","Vi går ned til bådebroen ved slottet, inden det bliver mørkt.","s-backaskogsjo"],
-  ["Sauna","Vælger vi Mossbylund, er der sauna, kolde kar og havbad hele året.","s-mossbysauna"]]},
+  ["Kortspil og te","Det er mørkt klokken fem, så vi pakker et spil kort og en termokande og kryber op på værelset efter gåturen."]]},
  plan:[["Lørdag",[["09.30","Vi kører over broen"],["10.30","Semla hos Mannz Bageri i Lund"],["11.00","Zimmerdahl ved domkirken"],["12.00","Mod Fjälkinge med sandwich i bilen"],["13.00","Rolfssons Diversehandel"],["14.45","Bäckaskog Slott, og Ockra hvis de har åbent"],["16.15","Gåtur ned til søen"],["17.01","Solen går ned",1],["18.30","Valentinsmiddag"]]],
   ["Søndag",[["08.30","Morgenmad"],["09.40","Vi kører mod Lund"],["11.00","Reformfurniture på Trollebergs Gård"],["12.35","Trollets Loppis i Malmö"],["14.10","Hjem over broen"]]]],
  stays:[{n:"Bäckaskog Slott",img:"backaskog2",ll:[14.34834,56.08497],d:"Et kloster fra 1200-tallet, der blev til et slot mellem to søer. Valentinsmiddag i slottet og et værelse under de gamle tagbjælker. Det mest romantiske sted, jeg kunne finde.",has:["Valentinsmiddag","Søen","Morgenmad"]},
-  {n:"Ystad Saltsjöbad",img:"ysb",ll:[13.840,55.428],d:"Spahotel direkte på stranden i Ystad, med varme bassiner, saunaritualer og middag i Villan.",has:["Spa","Havudsigt","Middag"]},
-  {n:"Mossbylund",img:"mossby",ll:[13.677,55.418],d:"Et lille spahotel på en gård ved havet, med sauna, kolde kar og havbad hele året.",has:["Sauna","Havbad","Middag"]}]},
+  {n:"Ystad Saltsjöbad",img:"ysb",ll:[13.840,55.428],d:"Et klassisk badehotel direkte på stranden i Ystad. Vi går en tur langs vandet og spiser middag i Villan.",has:["Ved stranden","Havudsigt","Middag"]},
+  {n:"Mossbylund",img:"mossby",ll:[13.677,55.418],d:"Et lille hotel på en gammel gård ved havet. Middag på gården og en gåtur ned til vandet.",has:["Ved havet","Gården","Middag"]}]},
 
 {id:"hamburg",no:"03",tone:"Tyskland",n:"Hamborg ved Elben",kick:"Rute 03 · Hamborg",cover:"flohschanze",panel:"pnw",
  short:"Byens kultloppemarked, vintage solgt pr. kilo og Valentinsdag ved Elben.",
@@ -479,7 +479,7 @@ const R=[
  plan:[["Lørdag",[["05.45","Vi kører hjemmefra"],["08.00","Færgen fra Rødby, morgenmad om bord"],["10.45","Flohschanze"],["12.30","PICKNWEIGHT og frokost på Schulterblatt"],["14.00","Stilbruch"],["15.20","Klamottensen, vafler og kaffe"],["16.35","Koglin ved Elben"],["17.10","Stranden ved Övelgönne med gløgg"],["17.26","Solen går ned",1],["18.30","Vi tjekker ind"],["19.30","Valentinsmiddag"]]],
   ["Søndag",[["09.00","Morgenmad"],["09.50","Franzbrötchen hos Die kleine Konditorei"],["10.15","Schätze ans Licht i Goldbekhaus"],["13.00","Frokost ved kanalen"],["14.00","Hjem mod færgen"]]]],
  stays:[{n:"The Tortue",img:"tortue",ll:[9.98618,53.55144],d:"Et glamourøst hotel midt i byen med et levende brasserie, stearinlys og en af byens bedste morgenmader.",has:["Brasserie","Bar","Morgenmad"]},
-  {n:"Gastwerk Hotel",img:"gastwerk",ll:[9.91899,53.56257],d:"Loftværelser i et restaureret gasværk af røde mursten, 400 meter fra Stilbruch, med eget spa.",has:["Loft","Spa","Morgenmad"]},
+  {n:"Gastwerk Hotel",img:"gastwerk",ll:[9.91899,53.56257],d:"Loftværelser i et restaureret gasværk af røde mursten, 400 meter fra Stilbruch.",has:["Loftværelse","Røde mursten","Morgenmad"]},
   {n:"Louis C. Jacob",img:"jacob",ll:[9.84425,53.55035],d:"Et klassisk grandhotel på Elbchaussee med udsigt over Elben og en af byens fineste restauranter.",has:["Elbudsigt","Restaurant","Morgenmad"]}]}
 ];
 
@@ -615,7 +615,7 @@ function route(r){
  const se=r.season;
  s.push({lab:se.t,html:`<section class="s season"><div><p class="lbl rv">Årstiden</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid">${se.items.map(([a,b,k],j)=>`<div class="rv" style="--d:${3+j}">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>`});
  s.push({lab:"Weekenden",html:`<section class="s plan"><p class="lbl rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day rv" style="--d:${2+j*2}"><h3>${esc(d)}</h3>${x.map(([t,y,sn])=>`<div class="step${sn?' sunr':''}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
- s.push({lab:"Hvor vi sover",nextLab:"Videre",html:`<section class="s stays"><p class="lbl rv">Natten</p><h2 class="rv" style="--d:1">Hvor skal vi sove?</h2><p class="lede rv" style="--d:2">Én nat for os to med morgenmad. Du bestemmer, skat: tryk på det sted, hvor du helst vil vågne.</p><div class="sr${r.stays.length===2?' sr2':''}">${r.stays.map((x,i)=>`<label class="sc rv" style="--d:${3+i}"><input type="radio" name="stay-${r.id}" value="${i}"${st.stay[r.id]===i?' checked':''}>${ph(x.img,'',0,x.n)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="has">${x.has.map(h=>`<span>${esc(h)}</span>`).join('')}</div><span class="chk"><i></i><b></b></span></label>`).join('')}</div>${r.stays.length>1?`<p class="swipe">Swipe for at se ${r.stays.length===2?'det andet':'alle '+r.stays.length}</p>`:''}</section>`});
+ s.push({lab:"Hvor vi sover",nextLab:"Videre",html:`<section class="s stays"><p class="lbl rv">Forslag til natten</p><h2 class="rv" style="--d:1">Hvor skal vi sove?</h2><p class="lede rv" style="--d:2">Et par steder, jeg har fundet til os. Synes du om et af dem, så tryk på det. Ellers finder vi ud af det sammen.</p><div class="sr${r.stays.length===2?' sr2':''}">${r.stays.map((x,i)=>`<label class="sc rv" style="--d:${3+i}"><input type="radio" name="stay-${r.id}" value="${i}"${st.stay[r.id]===i?' checked':''}>${ph(x.img,'',0,x.n)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="has">${x.has.map(h=>`<span>${esc(h)}</span>`).join('')}</div><span class="chk"><i></i><b></b></span></label>`).join('')}</div>${r.stays.length>1?`<p class="swipe">Swipe for at se ${r.stays.length===2?'det andet':'alle '+r.stays.length}</p>`:''}</section>`});
  s.push({lab:"Er det den?",nav:"back",dyn:"decide",html:`<section class="s decide"><div class="dz"></div><div class="trio"></div></section>`});
  return s;
 }
@@ -629,17 +629,17 @@ function trioHTML(r){
 function decideHTML(r){
  const p=st.stay[r.id]!=null?r.stays[st.stay[r.id]]:null;
  const hs=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
- return `<p class="lbl rv">${esc(r.kick)}</p><h2 class="rv" style="--d:1">Er det den?</h2><p class="sum rv" style="--d:2">${esc(r.n)}${p?`, med en nat på ${esc(p.n)}`:''}.${hs.length?` Du har ${hs.length} ${hs.length===1?'sted':'steder'} på ønskelisten.`:''}</p>${p?'':'<span class="warn rv" style="--d:3">Du mangler at vælge, hvor vi skal sove.</span>'}<div class="acts rv" style="--d:3">${p?'<button class="go" type="button" data-act="choose">Ja, den tager vi</button>':'<button class="go" type="button" data-act="stays">Vælg hvor vi sover</button>'}<a class="ghost" href="#ruter">Se de andre ruter</a></div>`;
+ return `<p class="lbl rv">${esc(r.kick)}</p><h2 class="rv" style="--d:1">Er det den?</h2><p class="sum rv" style="--d:2">${esc(r.n)}${p?`, med en nat på ${esc(p.n)}`:''}.${hs.length?` Du har ${hs.length} ${hs.length===1?'sted':'steder'} på ønskelisten.`:''}</p>${p?'':'<span class="warn rv" style="--d:3">Hotellet finder vi ud af sammen.</span>'}<div class="acts rv" style="--d:3"><button class="go" type="button" data-act="choose">Ja, den tager vi</button><a class="ghost" href="#ruter">Se de andre ruter</a></div>`;
 }
 function done(){
  const r=R.find(x=>st.pick&&x.id===st.pick.r);if(!r)return null;
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd><dt>Vi sover på</dt><dd>${esc(s.n)}</dd><dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>vintage shopping for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd><dt>Vi sover på</dt><dd>${s?esc(s.n):'Det finder vi ud af sammen'}</dd><dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>vintage shopping for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
- <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7"><button type="button" data-act="restay">Skift overnatning</button><button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
- msg:`Jeg har valgt! ${r.n}, og vi sover på ${s.n}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
+ <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7"><button type="button" data-act="restay">Se hotelforslagene</button><button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
+ msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
 }
 
 /* ---------- engine ---------- */
