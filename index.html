@@ -203,14 +203,17 @@ a{color:inherit}
 .heart[aria-pressed=true] svg{fill:#fff;stroke:#fff;transform:scale(1.12)}
 
 /* season */
-.season{display:grid;grid-template-columns:minmax(240px,.6fr) 1.6fr;gap:5vw;align-items:start;padding-top:110px;background:var(--bone)}
+.season{display:grid;grid-template-columns:minmax(240px,.6fr) 1.6fr;gap:5vw;align-items:start;padding-top:110px}
 .season h2{font:400 clamp(44px,5.4vw,84px)/.95 var(--sf);margin:12px 0 0}
 .sun{margin-top:34px}
 .sun b{display:block;font:300 clamp(64px,8vw,120px)/1 Archivo;font-stretch:112%;letter-spacing:-.04em;color:var(--acc)}
 .sun span{font-size:13px;color:var(--mute)}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3vw;max-width:980px}
-.sgrid div{border-top:1px solid var(--line);padding:18px 0 22px}
-.sgrid .ph{aspect-ratio:3/2;margin:0 0 14px}
+.sgrid>div{border-top:1px solid var(--line);padding:18px 0 22px}
+.mapsl:not(:has(.mbox .sty)) .lg-sty,.mapsl:not(:has(.mbox .poi)) .lg-poi{display:none}
+.cv .go{height:58px;padding:0 32px;font-size:16px}
+.sgrid .ph{aspect-ratio:auto;height:clamp(110px,20vh,190px);margin:0 0 12px}
+.sgrid .ph img{width:100%;height:100%;object-fit:cover}
 .sgrid h3{font:400 28px/1.1 var(--sf);margin:0 0 8px}
 .sgrid p{margin:0;font-size:14.5px;max-width:36ch}
 
@@ -285,6 +288,7 @@ a{color:inherit}
 @media (min-width:821px){
  .place .pp::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.38),transparent 140px,transparent calc(100% - 160px),rgba(0,0,0,.35));pointer-events:none}
  #app.photo:not(.dark) .brand,#app.photo:not(.dark) #prev{color:var(--bone)}
+ #app.photo:not(.dark) #prev{opacity:1;background:rgba(20,18,16,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:transparent}
  #app.photo:not(.dark) .bars{color:#fff;mix-blend-mode:difference}
  .pt,.s.stays,.s.plan,.s.season{padding-bottom:170px}
 }
@@ -398,7 +402,7 @@ const R=[
  plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.30","Tilbage til Aarhus"],["15.10","Magpie Lane og Latinerkvarteret"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag på Hærværk"]]],
   ["Søndag",[["09.30","Morgenmad"],["10.50","Loppehuset i Højbjerg, vi står klar ved døren"],["12.35","Habengut igen, nu kan vi prutte"],["13.45","Vi kører hjem med et fyldt bagagerum"]]]],
  stays:[{n:"Villa Provence",img:"villaprovence",ll:[10.2095,56.1556],d:"Et fransk boutiquehotel i Latinerkvarteret med antikke møbler og en gårdhave af Tage Andersen. Vi får champagne og sover midt i byen.",has:["Champagne","Morgenmad","Midt i byen"]},
-  {n:"Belle Guldsmeden",img:"guldsmed",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
+  {n:"Belle Guldsmeden",img:"belle-ingen-foto",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
 
 {id:"skaane",no:"02",tone:"Sverige",n:"Skåne, slot og design",kick:"Rute 02 · Lund og Malmö",cover:"hackeberga",panel:"clemens",
  short:"Antikkældre og svensk design i Lund, måske en nat på et slot, og vintage i Malmö.",
@@ -614,7 +618,7 @@ function route(r){
  r.maps.forEach((mp,mi)=>{
   const ids=r.places.map((p,i)=>i).filter(i=>MAPS[mp.m]&&inMap(mp.m,r.places[i].ll));
   const last=mi===r.maps.length-1;
-  s.push({lab:mp.t,nextLab:last?'Første stop: '+r.places[0].n:'Zoom ind: '+r.maps[mi+1].t,html:`<section class="s mapsl"><div><p class="lbl rv">${mi?'Kort':'To dage, '+r.places.length+' stop'}</p><h2 class="rv" style="--d:1">${esc(mp.t)}</h2><p class="lede rv" style="--d:2">${esc(mp.sub)}</p><ol class="legend rv" style="--d:3">${ids.map(i=>{const p=r.places[i];return `<li><button type="button" data-goto="${r.maps.length+1+i}"><span class="n">${i+1}</span><span><span class="nm">${esc(p.n)}</span><br><span class="tw">${esc(p.t)} · ${esc(p.h)}</span></span><span></span></button></li>`}).join('')}${mi===0?`<li class="st"><span class="dia"></span>Steder vi kan sove</li>`:`<li class="st"><span class="dot"></span>Mad og kaffe undervejs</li>`}</ol></div><div class="mwrap rv" style="--d:2">${routeMap(r,mi)}</div></section>`});
+  s.push({lab:mp.t,nextLab:last?'Første stop: '+r.places[0].n:'Zoom ind: '+r.maps[mi+1].t,html:`<section class="s mapsl"><div><p class="lbl rv">${mi?'Kort':'To dage, '+r.places.length+' stop'}</p><h2 class="rv" style="--d:1">${esc(mp.t)}</h2><p class="lede rv" style="--d:2">${esc(mp.sub)}</p><ol class="legend rv" style="--d:3">${ids.map(i=>{const p=r.places[i];return `<li><button type="button" data-goto="${r.maps.length+1+i}"><span class="n">${i+1}</span><span><span class="nm">${esc(p.n)}</span><br><span class="tw">${esc(p.t)} · ${esc(p.h)}</span></span><span></span></button></li>`}).join('')}<li class="st lg-sty"><span class="dia"></span>Hotelforslag</li><li class="st lg-poi"><span class="dot"></span>Mad og kaffe undervejs</li></ol></div><div class="mwrap rv" style="--d:2">${routeMap(r,mi)}</div></section>`});
  });
  r.places.forEach((p,i)=>{
   const key=r.id+':'+i,on=!!st.hearts[key];
@@ -646,7 +650,7 @@ function done(){
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd><dt>Vi sover på</dt><dd>${s?esc(s.n):'Det finder vi ud af sammen'}</dd><dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>vintage shopping for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd><dt>Vi sover på</dt><dd>${s?esc(s.n):'Det finder vi ud af sammen'}</dd><dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
  <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7"><button type="button" data-act="restay">Se hotelforslagene</button><button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
