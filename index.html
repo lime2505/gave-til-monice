@@ -608,7 +608,7 @@ function route(r){
  });
  r.places.forEach((p,i)=>{
   const key=r.id+':'+i,on=!!st.hearts[key];
-  s.push({lab:p.n,photo:1,html:`<section class="s place"><div class="pp">${ph(p.img[0]||'x','',0,p.n)}</div><div class="pt"><p class="lbl rv">Stop ${i+1} af ${r.places.length} · ${esc(p.t)}</p><h2 class="rv" style="--d:1">${esc(p.n)}</h2>${p.me?`<p class="me rv" style="--d:2">${esc(p.me)}</p>`:''}<button class="heart rv" style="--d:3" type="button" data-heart="${key}" aria-pressed="${on}">${HEART}<span>${on?'Det glæder du dig til':'Det glæder jeg mig til'}</span></button><p class="story rv" style="--d:4">${esc(p.p)}</p>
+  s.push({lab:p.n,photo:1,html:`<section class="s place"><div class="pp">${ph(p.img[0]||'x','',0,p.n)}</div><div class="pt"><p class="lbl rv">Stop ${i+1} af ${r.places.length} · ${esc(p.t)}</p><h2 class="rv" style="--d:1">${esc(p.n)}</h2><button class="heart rv" style="--d:3" type="button" data-heart="${key}" aria-pressed="${on}">${HEART}<span>${on?'Det glæder du dig til':'Det glæder jeg mig til'}</span></button><p class="story rv" style="--d:4">${esc(p.p)}</p>
   <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>
   <p class="tip rv" style="--d:6"><b>Tip</b>${esc(p.tip)}</p>${miniMap(r,p,i)}</div></section>`});
  });
