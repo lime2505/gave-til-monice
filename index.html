@@ -595,6 +595,14 @@ a{color:inherit}
  .mapsl.gift .legend .tw{font-size:14px}
 }
 .maybe{font:600 clamp(22px,1.9vw,27px)/1.15 'Caveat',cursive;color:#F7D9A8;margin:20px 0 0;transform:rotate(-1.5deg);transform-origin:0 50%}
+#app.scr.dark .top::before{content:"";position:absolute;inset:0 0 -12px;background:#6d2440;box-shadow:0 6px 18px rgba(30,6,14,.25);z-index:-1}
+.season.gift .kind{font:500 10.5px Archivo;letter-spacing:.14em;text-transform:uppercase;color:#F7D9A8;margin:14px 0 0}
+.season.gift .kind+p{margin-top:4px}
+.season.gift .sgrid.s6{grid-template-columns:repeat(3,1fr);max-width:1100px;gap:30px 2.6vw}
+.season.gift .sgrid.s6 .polf .ph{height:clamp(96px,15vh,150px)}
+.season.gift .sgrid.s6 .cap{font-size:clamp(19px,1.6vw,24px)}
+.season.gift .sgrid.s6 p{font-size:14px}
+@media (max-width:820px){.season.gift .sgrid.s6{grid-template-columns:1fr}.season.gift .sgrid.s6 .polf .ph{height:44vw}}
 </style>
 </head>
 <body>
@@ -639,11 +647,11 @@ const R=[
   w:"Møbler, spejle, vaser og nips",addr:"Øllegårdsvej 3, Viby J",h:"Lørdag og søndag 10–16",time:"1½ time",pay:"Tag kort og kontanter med",
   tip:"Vi kommer klokken 10, når de åbner. De reserverer ikke, så ser vi et møbel, vi kan lide, beslutter vi os på stedet.",next:"15 min til Godsbanen og Habengut Marked"}],
  season:{t:"Vinter i Aarhus",sun:"16.44",sunl:"Solnedgang lørdag 30. januar",items:[
-  ["Drinks på St. Pauls Apothek","En cocktailbar i et gammelt apotek i Jægergårdsgade, lige rundt om hjørnet fra Hærværk. Vi starter eller slutter aftenen her.","s-stpauls"],
-  ["Sen film i Øst for Paradis","Byens art cinema siden 1978, i en gammel fabriksbygning i Latinerkvarteret. En sen film på en vinteraften.","s-ostforparadis"],
-  ["Middag på Hærværk","Stearinlys, fåreskind og et menukort, Michelin-guiden har kåret som en af inspektørernes favoritter.","s-haervaerk"],
-  ["Den Gamle By","Gamle gader og butikker fra forskellige tider, også en hel gade fra 70'erne. Et helt museum af ting, vi elsker.","s-gamleby"]]},
- plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.30","Tilbage til Aarhus"],["15.10","Magpie Lane og Latinerkvarteret"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag på Hærværk"]]],
+  ["Drinks på St. Pauls Apothek","En cocktailbar i et gammelt apotek i Jægergårdsgade. Et sted at starte eller slutte aftenen, hvis vi har lyst.","s-stpauls","Drinks"],
+  ["Sen film i Øst for Paradis","Byens art cinema siden 1978, i en gammel fabriksbygning i Latinerkvarteret. Måske en sen film på en vinteraften.","s-ostforparadis","Oplevelse"],
+  ["Hærværk","Stearinlys, fåreskind og et menukort, Michelin-guidens inspektører har gjort til en favorit. Et bud på lørdagens middag.","s-haervaerk","Middag"],
+  ["Den Gamle By","Gamle gader og butikker fra forskellige tider, også en hel gade fra 70'erne. Hvis vi har tid søndag.","s-gamleby","Oplevelse"]]},
+ plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.30","Tilbage til Aarhus"],["15.10","Magpie Lane og Latinerkvarteret"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag, fx på Hærværk"]]],
   ["Søndag",[["09.00","Morgenmad"],["10.00","Brugtvare Terminalen i Viby, når de åbner"],["12.35","Habengut igen, nu kan vi prutte"],["13.45","Vi kører hjem med et fyldt bagagerum"]]]],
  stays:[{n:"Villa Provence",img:"villaprovence",ll:[10.2095,56.1556],d:"Et fransk boutiquehotel i Latinerkvarteret med antikke møbler og en gårdhave af Tage Andersen. Vi får champagne og sover midt i byen.",has:["Champagne","Morgenmad","Midt i byen"]},
   {n:"Belle Guldsmeden",img:"belle",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
@@ -658,11 +666,11 @@ const R=[
  pois:[{n:"Mannz Bageri",k:"Semla",ll:[13.19175,55.70625]}],
  places:[
  {n:"Erikshjälpen Västerbro",t:"Västerbro, Lund",ll:[13.17403,55.7115],img:["erikshjalpen"],ttOff:"7660081424799681814",
-  p:"En stor genbrugsbutik drevet af velgørenhed, med tøj, porcelæn, glas, små møbler og bøger. Det er et af de steder, folk i Lund selv anbefaler på TikTok.",
+  p:"En stor genbrugsbutik med tøj, porcelæn, glas og små møbler. Pengene går til velgørenhed.",
   w:"Tøj, porcelæn, glas og små møbler",addr:"Åldermansgatan 2, Lund",h:"Lørdag 9–16",time:"1 time",pay:"Betal med kort",
   tip:"Vi tager tøjet først og går bagefter videre til porcelænet og glasset.",next:"10 min i bil ind til domkirken"},
  {n:"Zimmerdahl Antiques",t:"Ved domkirken, Lund",ll:[13.19241,55.70377],img:["zimmerdahl"],
-  p:"Tredje generation: Fredriks farfar åbnede den første Zimmerdahl-butik i 1935. I dag er det et lille galleri ved domkirken med sølv og smykker af Wiwen Nilsson og Torun, keramik af Stig Lindberg og Berndt Friberg og glas fra Orrefors.",
+  p:"En lille antikbutik ved domkirken med svensk sølv, keramik og glas. Familien har haft butik siden 1935.",
   w:"Sølv, glas, keramik og lamper",addr:"Kyrkogatan 5 B, Lund",h:"Lørdag 11–15",time:"40 min",pay:"Betal med kort",
   tip:"Spørg efter Wiwen Nilssons sølv. Han var Lunds egen sølvsmed. Et lille stykke keramik er det realistiske fund.",next:"4 min til fods"},
  {n:"Fyndkällaren",t:"Drottensgatan, Lund",ll:[13.19173,55.70075],img:["fyndkallaren"],
@@ -670,22 +678,22 @@ const R=[
   w:"Porcelæn, sølv og små møbler",addr:"Drottensgatan 2, Lund",h:"Lørdag 11–16",time:"45 min",pay:"Betal med kort",
   tip:"Vi kigger efter gammelt porcelæn og sølvtøj. Det er de små ting, der kan være i kufferten.",next:"Videre til hotellet"},
  {n:"Reformfurniture",t:"Trollebergs Gård, Lund",ll:[13.14211,55.70121],img:["reform"],
-  p:"700 m² skandinavisk design fra 50'erne og 60'erne, plus lidt italiensk space age, på en gård fra 1700-tallet. Møblerne bliver sat i stand på deres eget værksted.",
+  p:"Skandinaviske møbler og lamper fra 50'erne og 60'erne på en gammel gård lige uden for Lund.",
   w:"Lamper, glas, tekstiler og møbler",addr:"Trollebergsvägen 102, Lund",h:"Lørdag og søndag 11–16",time:"1 time og 15 min",pay:"Betal med kort",
   tip:"Spørg, hvad de har på værkstedet. Det er det, der ikke står fremme endnu. Lamper og små ting er det realistiske fund.",next:"15 min til Malmö"},
  {n:"Trollets Loppis",t:"Kirseberg, Malmö",ll:[13.03945,55.61328],img:["trollets"],
-  p:"En stor, billig og kaotisk loppehal med tøj, sko, møbler, service, lysekroner og 80'er-fund. Det er turens rodejagt og modvægten til designbutikkerne.",
+  p:"En stor og billig loppehal, hvor man roder efter tøj, service, lamper og 80'er-fund.",
   w:"Tøj, service, lamper og 80'er-fund",addr:"Lundavägen 72, Malmö",h:"Lørdag og søndag 10–15",time:"1½ time",pay:"Kort og Swish",
   tip:"Vi skal være inde i god tid, for de lukker præcis klokken 15.",next:"10 min til Triangeln"},
  {n:"Beyond Retro",t:"Triangeln, Malmö",ll:[13.0008,55.5951],img:["beyond"],
-  p:"Et stort vintagevarehus med over 15.000 ting: Levi's, maxikjoler fra 70'erne, pailletter og strik fra 80'erne. Det er sidste stop, og det har åbent til klokken 18 om søndagen.",
+  p:"Et stort vintagevarehus med jeans, kjoler og strik. Åbent til klokken 18 om søndagen, så det er godt som sidste stop.",
   w:"Jeans, kjoler, strik og jakker",addr:"Södra Förstadsgatan 41, Malmö",h:"Lørdag og søndag 10–18",time:"1 time",pay:"Betal med kort",
   tip:"Pop Boutique på Davidshallsgatan ligger få minutters gang væk, hvis vi har lyst til én butik mere.",next:"40 min hjem over broen"}],
  season:{t:"Februar i Skåne",sun:"17.05",sunl:"Solnedgang lørdag 13. februar",items:[
-  ["Semlesæson","Fastelavnstirsdag er 9. februar, så der er semler overalt. Mannz Bageri vandt Lunds semla-test i 2026, og vi starter dagen der.","s-semla"],
-  ["Uret i domkirken","Klokken 12 spiller et 600 år gammelt ur i Lunds domkirke, og de hellige tre konger går forbi. Det tager to minutter.","s-uret"],
-  ["Middag på Klostergatan","Klostergatans Vin & Delikatess i Lund har ternet gulv, høje buede vinduer og franske klassikere. Sover vi i Lund, spiser vi her.","s-klostergatan"],
-  ["Et slot på en ø","Häckeberga Slott ligger på en ø i en sø, 25 minutter fra Lund. Måske spiser vi middag der.","hackeberga"]]},
+  ["Semla hos Mannz Bageri","Fastelavn er 9. februar, så det er semlesæson. Mannz Bageri vandt Lunds semla-test i 2026. En god måde at starte dagen på.","s-semla","Café"],
+  ["Uret i domkirken","Klokken 12 spiller et 600 år gammelt ur i Lunds domkirke, og de hellige tre konger går forbi. Det tager to minutter.","s-uret","Oplevelse"],
+  ["Klostergatans Vin & Delikatess","Ternet gulv, høje buede vinduer og franske klassikere midt i Lund. Et bud på middag, hvis vi sover i byen.","s-klostergatan","Middag"],
+  ["Et slot på en ø","Häckeberga Slott ligger på en ø i en sø, 25 minutter fra Lund. Værd at køre forbi, hvis vi har lyst.","hackeberga","Oplevelse"]]},
  plan:[["Lørdag",[["09.15","Vi kører over broen"],["10.15","Semla hos Mannz Bageri"],["10.45","Erikshjälpen Västerbro"],["12.00","Uret i domkirken spiller"],["12.10","Zimmerdahl ved domkirken"],["13.00","Frokost i Lund"],["14.00","Fyndkällaren"],["15.45","Vi kører mod hotellet"],["17.05","Solen går ned",1],["19.00","Middag"]]],
   ["Søndag",[["08.30","Morgenmad"],["11.00","Reformfurniture på Trollebergs Gård"],["12.30","Trollets Loppis i Malmö"],["14.10","Beyond Retro ved Triangeln"],["15.30","Hjem over broen"]]]],
  stays:[{n:"Häckeberga Slott",img:"hackeberga",ll:[13.42841,55.58025],d:"Et slot på sin egen ø i en sø, midt i et naturreservat. Værelserne er indrettet hver for sig, og vi spiser middag i slottet.",has:["Slot på en ø","Middag","Morgenmad"]},
@@ -713,7 +721,7 @@ const R=[
   p:"En vintagebutik, der i virkeligheden er et indendørs loppemarked: mange små stande under ét tag. Den er varm og tør, også i februar.",
   w:"Tøj, tasker og ting til hjemmet",addr:"Hamburger Straße 213, Barmbek",h:"Lørdag 11–18",time:"1 time",pay:"Tag kontanter med",
   tip:"Der er mange små stande, så vi deler os og mødes ved kassen efter en halv time med det bedste, vi hver især har fundet.",next:"25 min i bil til Altona"},
- {n:"Stilbruch",t:"Altona",ll:[9.92469,53.56558],img:["stilbruch3"],me:"Finder du det store møbel, får vi det med hjem. Det lover jeg.",
+ {n:"Stilbruch",t:"Altona",ll:[9.92469,53.56558],img:["stilbruch4","stilbruch3"],me:"Finder du det store møbel, får vi det med hjem. Det lover jeg.",
   p:"Byens eget genbrugsvarehus, drevet af byens renovationsselskab. Flere lastbiler om dagen kommer med ting, der ellers var endt som storskrald, og det sælges til faste, lave priser. Der dukker jævnligt teak og dansk design op.",
   w:"Retromøbler, lamper, glas og plader",addr:"Ruhrstraße 51, Bahrenfeld",h:"Lørdag 10–18",time:"1 time",pay:"Faste priser, gratis parkering",
   tip:"Vi går direkte til møbler og lamper, for de bedste ting er væk på få timer. Og vi spørger, om der lige er kommet et nyt læs.",next:"6 min i bil til Ottensen"},
@@ -722,11 +730,11 @@ const R=[
   w:"Kurateret dametøj og accessories",addr:"Kleine Rainstraße 6, Ottensen",h:"Lørdag 11–17",time:"1 time med kaffe",pay:"Tag kontanter med",
   tip:"Vi bestiller vafler og cappuccino først, for der er ikke mange borde. Kleiderrausch og Mano a Mano ligger fem minutter væk.",next:"6 min ned til Elben"}],
  season:{t:"Februar i Hamborg",sun:"17.26",sunl:"Solnedgang over Elben, 13. februar",items:[
-  ["Gløgg på stranden","Strandperle ved Övelgönne har åbent i weekenderne om vinteren, med varmelamper og gløgg.","s-strandperle"],
-  ["Franzbrötchen","Hamborgs kanelsnegl. Vi henter dem søndag morgen hos Die kleine Konditorei.","s-franz"],
-  ["Valentinsmiddag i Das Weisse Haus","Et lille hvidt lodshus ved Elben i Övelgönne, lige der hvor vi ser solen gå ned. Jeg booker bord.","s-weissehaus"],
-  ["Sen film i Zeise Kinos","En biograf i en gammel skibsskruefabrik fra 1869 i Ottensen. En sen film efter middagen.","s-zeise"]]},
- plan:[["Lørdag",[["05.45","Vi kører hjemmefra"],["08.00","Færgen fra Rødby, morgenmad om bord"],["10.45","Flohmarkt Flohschanze"],["12.15","Picknweight og frokost på Schulterblatt"],["13.45","Vintage Fundgrube"],["15.15","Stilbruch"],["16.20","Klamottensen, vafler og kaffe"],["17.10","Stranden ved Övelgönne med gløgg"],["17.26","Solen går ned",1],["18.30","Vi tjekker ind"],["19.30","Valentinsmiddag i Das Weisse Haus"]]],
+  ["Gløgg på stranden","Strandperle ved Övelgönne har åbent i weekenderne om vinteren, med varmelamper og gløgg. Et sted at se solen gå ned.","s-strandperle","Oplevelse"],
+  ["Franzbrötchen","Hamborgs kanelsnegl. Die kleine Konditorei er et bud på søndagens morgenkaffe.","s-franz","Café"],
+  ["Das Weisse Haus","Et lille hvidt lodshus ved Elben i Övelgönne, lige der hvor solen går ned. Et forslag til valentinsmiddag.","s-weissehaus","Middag"],
+  ["Sen film i Zeise Kinos","En biograf i en gammel skibsskruefabrik fra 1869 i Ottensen. Hvis vi orker en film efter middagen.","s-zeise","Oplevelse"]]},
+ plan:[["Lørdag",[["05.45","Vi kører hjemmefra"],["08.00","Færgen fra Rødby, morgenmad om bord"],["10.45","Flohmarkt Flohschanze"],["12.15","Picknweight og frokost på Schulterblatt"],["13.45","Vintage Fundgrube"],["15.15","Stilbruch"],["16.20","Klamottensen, vafler og kaffe"],["17.10","Stranden ved Övelgönne med gløgg"],["17.26","Solen går ned",1],["18.30","Vi tjekker ind"],["19.30","Valentinsmiddag, fx i Das Weisse Haus"]]],
   ["Søndag",[["09.00","Morgenmad"],["09.50","Franzbrötchen hos Die kleine Konditorei"],["10.30","Gåtur langs kanalerne i Winterhude"],["12.30","Frokost ved kanalen"],["13.30","Hjem mod færgen"]]]],
  stays:[{n:"Strandhotel Blankenese",img:"strandhotel",ll:[9.80834,53.55646],d:"En hvid jugendstilvilla fra 1902 direkte på stranden ved Elben, med lysekroner, farverige værelser og en terrasse ud mod floden.",has:["Ved Elben","Villa fra 1902","Lysekroner"]},
   {n:"Landhaus Flottbek",img:"flottbek",ll:[9.87481,53.56529],d:"En gammel gård fra 1800-tallet med bjælker og egetræsgulve, og en lille bar med lænestole foran pejsen.",has:["Pejs","Gammel gård","Restaurant"]},
@@ -783,7 +791,8 @@ function crop(m,pts,pad,ar){
 const pct=(vb,p)=>`left:${((p[0]-vb[0])/vb[2]*100).toFixed(2)}%;top:${((p[1]-vb[1])/vb[3]*100).toFixed(2)}%`;
 function routeMap(r,mi){
  const mp=r.maps[mi],m=mp.m;if(!MAPS[m])return'<p class="lbl">Kortet mangler</p>';
- const sub=r.maps.find((x,j)=>j!==mi&&x!==mp&&mp.cluster&&x.m===mp.cluster);
+ /* clustering off: every stop gets its own pin, also on overview maps (Emil 2026-12-04) */
+ const sub=null&&r.maps.find((x,j)=>j!==mi&&x!==mp&&mp.cluster&&x.m===mp.cluster);
  const inSub=ll=>sub&&inMap(sub.m,ll);
  const pl=r.places.map((p,i)=>({p,i,q:prj(m,p.ll)})).filter(o=>inMap(m,o.p.ll));
  const solo=pl.filter(o=>!inSub(o.p.ll)),grp=pl.filter(o=>inSub(o.p.ll));
@@ -1000,8 +1009,8 @@ function route(r){
   <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>${miniMap(r,p,i)}</div></section>`});
  });
  const se=r.season;
- s.push({lab:se.t,html:`<section class="s season gift"><div><p class="stopn hand2 rv">Om vinteren</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid">${se.items.map(([a,b,k],j)=>`<div><figure class="polf drop" style="--r:${[-3,2.5,2,-2.5][j]}deg;--dd:${.4+j*.25}s">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3 class="cap">${esc(a)}</h3></figure><p class="rv" style="--d:${5+j}">${esc(b)}</p></div>`).join('')}</div></section>`});
- s.push({lab:"Weekenden",html:`<section class="s plan gift"><p class="stopn hand2 rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day drop" style="--r:${j?.5:-.5}deg;--dd:${.3+j*.5}s"><h3>${esc(d)}</h3><div class="drive${j?' home':''}" style="--dd:${1+j*.5}s"><svg class="car" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 23V17q0-4 5-5l8-1 6-7q2-2 5-2h14q4 0 7 4l5 7q6 1 6 5v5z" fill="#fff" stroke="#2a1a3a" stroke-width="1.4"/><path d="M23.5 5 26 2.6Q27 2 28.5 2h13.5q3 0 5 2.2L47.6 5z" fill="#151311"/><path d="M25 10.5 28.5 6H35v4.5zM37 6h8l3.6 4.5H37z" fill="#A9BFCB"/><circle cx="16" cy="23.5" r="5" fill="#151311"/><circle cx="48" cy="23.5" r="5" fill="#151311"/><circle cx="16" cy="23.5" r="1.8" fill="#ddd"/><circle cx="48" cy="23.5" r="1.8" fill="#ddd"/></svg></div>${x.map(([t,y,sn],k)=>`<div class="step${sn?' sunr':''} rv" style="--d:${8+j*6+k}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
+ s.push({lab:se.t,html:`<section class="s season gift"><div><p class="stopn hand2 rv">Om vinteren</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid${se.items.length>4?' s6':''}">${se.items.map(([a,b,k,kd],j)=>`<div><figure class="polf drop" style="--r:${[-3,2.5,-1.5,2,-2.5,1.5][j%6]}deg;--dd:${.4+j*.22}s">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3 class="cap">${esc(a)}</h3></figure>${kd?`<p class="kind rv" style="--d:${5+j}">${esc(kd)}</p>`:''}<p class="rv" style="--d:${5+j}">${esc(b)}</p></div>`).join('')}</div><p class="maybe rv" style="--d:12">Bare idéer. Vi vælger, hvad vi har lyst til.</p></section>`});
+ s.push({lab:"Weekenden",html:`<section class="s plan gift"><p class="stopn hand2 rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day drop" style="--r:${j?.5:-.5}deg;--dd:${.3+j*.5}s"><h3>${esc(d)}</h3><div class="drive" style="--dd:${1+j*.5}s"><svg class="car" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 23V17q0-4 5-5l8-1 6-7q2-2 5-2h14q4 0 7 4l5 7q6 1 6 5v5z" fill="#fff" stroke="#2a1a3a" stroke-width="1.4"/><path d="M23.5 5 26 2.6Q27 2 28.5 2h13.5q3 0 5 2.2L47.6 5z" fill="#151311"/><path d="M25 10.5 28.5 6H35v4.5zM37 6h8l3.6 4.5H37z" fill="#A9BFCB"/><circle cx="16" cy="23.5" r="5" fill="#151311"/><circle cx="48" cy="23.5" r="5" fill="#151311"/><circle cx="16" cy="23.5" r="1.8" fill="#ddd"/><circle cx="48" cy="23.5" r="1.8" fill="#ddd"/></svg></div>${x.map(([t,y,sn],k)=>`<div class="step${sn?' sunr':''} rv" style="--d:${8+j*6+k}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
  if(r.stays.length)s.push({lab:"Hvor vi sover",html:`<section class="s stays"><p class="lbl rv">Forslag til natten</p><h2 class="rv" style="--d:1">Hvor skal vi sove?</h2><p class="lede rv" style="--d:2">Et par steder, jeg har fundet til os. Synes du om et af dem, så tryk "Den kan jeg lide". Ellers finder vi ud af det sammen.</p><div class="sr${r.stays.length===2?' sr2':''}">${r.stays.map((x,i)=>`<label class="sc rv" style="--d:${3+i}"><input type="radio" name="stay-${r.id}" value="${i}"${st.stay[r.id]===i?' checked':''}>${ph(x.img,'',0,x.n)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="has">${x.has.map(h=>`<span>${esc(h)}</span>`).join('')}</div><span class="chk"><i></i><b></b></span></label>`).join('')}</div>${r.stays.length>1?`<p class="swipe">Swipe for at se alle ${r.stays.length}</p>`:''}</section>`});
  s.push({lab:"Er det den?",nav:"back",dyn:"decide",html:`<section class="s decide gift"><div class="dz"></div><div class="trio tstack"></div></section>`});
  return s;
