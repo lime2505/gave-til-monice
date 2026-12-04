@@ -594,6 +594,7 @@ a{color:inherit}
  .done.gift .pola figure{width:42vw}
  .mapsl.gift .legend .tw{font-size:14px}
 }
+.maybe{font:600 clamp(22px,1.9vw,27px)/1.15 'Caveat',cursive;color:#F7D9A8;margin:20px 0 0;transform:rotate(-1.5deg);transform-origin:0 50%}
 </style>
 </head>
 <body>
@@ -987,7 +988,7 @@ function picker(){
 function route(r){
  const s=[];
  const bk=r.places.filter(x=>x.img.length&&x.img[0]!==r.cover).slice(0,2).map(x=>x.img[0]);
- s.push({lab:r.n,dark:1,nextLab:"Se ruten på kortet",html:`<section class="s title gift"><div class="tx"><p class="stopn hand2 rv" style="--d:1">Rute ${r.no}</p><p class="lbl rv" style="--d:2"><span class="sw"></span>${esc(r.kick.replace(/^Rute \d+ · /,''))}</p><h1 class="rv" style="--d:3">${esc(r.n)}</h1><p class="lede rv" style="--d:4">${esc(r.lede)}</p><div class="specs rv" style="--d:5">${r.facts.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div><div class="tstack">${bk.map((k,j)=>`<figure class="polf drop" style="--r:${[7,-8][j]}deg;--dd:${.35+j*.3}s">${ph(k,'',0,'')}</figure>`).join('')}<figure class="polf drop" style="--r:-2deg;--dd:1s">${ph(r.cover,'',0,r.n)}<figcaption class="cap">${esc(r.n)}</figcaption></figure></div></section>`});
+ s.push({lab:r.n,dark:1,nextLab:"Se ruten på kortet",html:`<section class="s title gift"><div class="tx"><p class="stopn hand2 rv" style="--d:1">Rute ${r.no}</p><p class="lbl rv" style="--d:2"><span class="sw"></span>${esc(r.kick.replace(/^Rute \d+ · /,''))}</p><h1 class="rv" style="--d:3">${esc(r.n)}</h1><p class="lede rv" style="--d:4">${esc(r.lede)}</p><div class="specs rv" style="--d:5">${r.facts.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div><p class="maybe rv" style="--d:6">Datoer, tider og steder er bare forslag. Vi finder ud af det sammen.</p></div><div class="tstack">${bk.map((k,j)=>`<figure class="polf drop" style="--r:${[7,-8][j]}deg;--dd:${.35+j*.3}s">${ph(k,'',0,'')}</figure>`).join('')}<figure class="polf drop" style="--r:-2deg;--dd:1s">${ph(r.cover,'',0,r.n)}<figcaption class="cap">${esc(r.n)}</figcaption></figure></div></section>`});
  r.maps.forEach((mp,mi)=>{
   const ids=r.places.map((p,i)=>i).filter(i=>MAPS[mp.m]&&inMap(mp.m,r.places[i].ll));
   const last=mi===r.maps.length-1;
@@ -1022,7 +1023,7 @@ function done(){
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Forslag til dato</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
  <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
