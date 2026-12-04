@@ -603,6 +603,10 @@ a{color:inherit}
 .season.gift .sgrid.s6 .cap{font-size:clamp(19px,1.6vw,24px)}
 .season.gift .sgrid.s6 p{font-size:14px}
 @media (max-width:820px){.season.gift .sgrid.s6{grid-template-columns:1fr}.season.gift .sgrid.s6 .polf .ph{height:44vw}}
+@media (min-width:821px){.season.gift .sgrid.s5{grid-template-columns:repeat(6,1fr)}.season.gift .sgrid.s5>div{grid-column:span 2}.season.gift .sgrid.s5>div:nth-child(4){grid-column:2/span 2}}
+.done.gift .ghost{border-color:rgba(246,237,230,.45);color:var(--cr);background:none;cursor:pointer}
+.s.pick.gift .mine{bottom:auto}
+.season.gift .polf .ph img{object-position:50% 72%}
 </style>
 </head>
 <body>
@@ -624,16 +628,20 @@ const R=[
 {id:"aarhus",no:"01",tone:"Jylland",n:"Aarhus og Habengut",kick:"Rute 01 · Aarhus og Randers",cover:"habengut2",panel:"by-aarhus2",
  short:"Et loppemarked i en rå godshal, vintage fra Paris og en retrohal i Randers.",
  lede:"Jeg har valgt den weekend, hvor Habengut holder marked i den gamle godshal på Godsbanen. Resten af tiden går vi på jagt efter vintagetøj i Latinerkvarteret og kører en tur til en retrohal på over 1.000 m² i Randers.",
- facts:[["Hvornår","30.–31. jan eller 13.–14. mar"],["Køretid","3 timer hver vej"],["Mest","Tøj og ting til hjemmet"],["Stop","4 steder"]],
+ facts:[["Hvornår","30.–31. jan eller 13.–14. mar"],["Køretid","3 timer hver vej"],["Mest","Tøj og ting til hjemmet"],["Stop","6 steder"]],
  when:"30.–31. januar 2027 (eller 13.–14. marts)",
- maps:[{m:"aarhusreg",t:"Ruten",sub:"Fra Aarhus til Randers og tilbage",cluster:"aarhus",clabel:"Aarhus"},{m:"aarhus",t:"I Aarhus",sub:"Tre stop i byen og en middag"}],
+ maps:[{m:"aarhusreg",t:"Ruten",sub:"Fra Aarhus til Randers og tilbage",cluster:"aarhus",clabel:"Aarhus"},{m:"aarhus",t:"I Aarhus",sub:"Fem stop i byen og en middag"}],
  labels:{aarhusreg:[["Randers",10.04,56.445],["Kattegat",10.47,56.33,1],["Mols",10.58,56.215],["Aarhus Bugt",10.33,56.12,1]],aarhus:[["Aarhus Bugt",10.232,56.122,1],["Højbjerg",10.180,56.117],["Aarhus C",10.196,56.165]]},
  pois:[{n:"Hærværk",k:"Middag",ll:[10.2045,56.1497]}],
  places:[
  {n:"Habengut Marked",t:"Godsbanen, Aarhus",ll:[10.19517,56.15387],img:["habengut","habengut2"],me:"Jeg henter kaffe, og så går vi hele hallen igennem. To gange, kender jeg dig.",
   p:"Et loppemarked, der flytter rundt i landet og slår sig ned i den rå godshal på Godsbanen to weekender i vinteren. Over 65 private sælgere på hver sin stand, og reglerne er klare: kun brugte ting, intet nyt og intet hjemmelavet.",
   w:"Retro, industri, møbler, tøj, smykker og keramik",addr:"Rå Hal, Godsbanen, Skovgaardsgade 3, Aarhus C",h:"Lørdag og søndag 10–16",time:"2 timer lørdag, 1 time søndag",pay:"Kontanter og MobilePay. Café og toiletter i hallen. Entré 20 kr.",
-  tip:"Vi tager en hurtig runde i hele hallen klokken 10, før vi køber noget. Søndag eftermiddag er tidspunktet at prutte, for så vil sælgerne helst ikke bære tingene hjem.",next:"37 min i bil til Randers"},
+  tip:"Vi tager en hurtig runde i hele hallen klokken 10, før vi køber noget. Søndag eftermiddag er tidspunktet at prutte, for så vil sælgerne helst ikke bære tingene hjem.",next:"10 min til Mejlgade"},
+ {n:"Vintage Divine",t:"Mejlgade, Aarhus",ll:[10.21194,56.15824],img:["vintagedivine"],
+  p:"Kjoler, frakker, sko og tasker fra 1920 til 1970 i et gammelt bindingsværkshus på Mejlgade. Alt er vasket og repareret.",
+  w:"Kjoler, frakker, sko og tasker",addr:"Mejlgade 19, Aarhus C",h:"Lørdag 11–15",time:"40 min",pay:"Betal med kort",
+  next:"37 min i bil til Randers"},
  {n:"Real Retro",t:"Randers",ll:[9.98313,56.48266],img:["realretro2"],me:"Her bliver bagagerummet testet. Lampen må gerne sidde på dit skød hjem.",
   p:"Startede i 2015 med at lave lamper af gamle Nilfisk-støvsugere. I dag er det over 1.000 m² med keramik, glas, lamper, kunst og retromøbler. Christian driver stedet, og her er kun brugte ting og intet tøj, så det er turens stop for hjemmet.",
   w:"Keramik, glas, lamper og retromøbler",addr:"Brombærvej 11, Randers NV",h:"Lørdag 10–15",time:"1 time og 45 min",pay:"Kort, MobilePay og kontanter",
@@ -641,17 +649,22 @@ const R=[
  {n:"Magpie Lane Vintage",t:"Latinerkvarteret, Aarhus",ll:[10.20791,56.15993],img:["magpie","magpie2"],me:"Jeg finder en stol og siger ja til alt, du prøver.",
   p:"En lille, kurateret vintagebutik, hvor Sita selv håndplukker silke, uld, kashmir og denim fra 60'erne til 90'erne på markederne i Paris og Amsterdam. Ved disken ligger smykker og tørklæder.",
   w:"Kjoler, jakker, strik og smykker",addr:"Guldsmedgade 38, Aarhus C",h:"Lørdag 11–16",time:"45 min, plus en tur i kvarteret",pay:"Betal med kort",
-  tip:"Spørg, hvad der kom med hjem fra den seneste tur til Paris. Bagefter går vi Mejlgade og Klostergade, mens det stadig er lyst.",next:"Et par minutters gang til middagen"},
+  tip:"Spørg, hvad der kom med hjem fra den seneste tur til Paris.",next:"2 min til fods til Studsgade"},
+ {n:"&Vintage",t:"Latinerkvarteret, Aarhus",ll:[10.21148,56.15999],img:["andvintage"],
+  p:"Håndplukket fransk og nordisk vintage til hjemmet: fajance, glas, messing, lamper og små møbler.",
+  w:"Fajance, glas, messing og lamper",addr:"Studsgade 40, Aarhus C",h:"Lørdag 11–16",time:"30 min",pay:"Betal med kort",
+  next:"Et par minutters gang til middagen"},
  {n:"Brugtvare Terminalen",t:"Viby, lidt uden for Aarhus",ll:[10.13467,56.11448],img:["brugtvare"],ttOff:"7691772077031853334",
   p:"En stor genbrugsbutik i Viby med møbler, spejle, kameraer, vaser og små nips. Den dukker op igen og igen på TikTok, når folk viser genbrug i Aarhus frem.",
   w:"Møbler, spejle, vaser og nips",addr:"Øllegårdsvej 3, Viby J",h:"Lørdag og søndag 10–16",time:"1½ time",pay:"Tag kort og kontanter med",
   tip:"Vi kommer klokken 10, når de åbner. De reserverer ikke, så ser vi et møbel, vi kan lide, beslutter vi os på stedet.",next:"15 min til Godsbanen og Habengut Marked"}],
  season:{t:"Vinter i Aarhus",sun:"16.44",sunl:"Solnedgang lørdag 30. januar",items:[
-  ["Drinks på St. Pauls Apothek","En cocktailbar i et gammelt apotek i Jægergårdsgade. Et sted at starte eller slutte aftenen, hvis vi har lyst.","s-stpauls","Drinks"],
-  ["Sen film i Øst for Paradis","Byens art cinema siden 1978, i en gammel fabriksbygning i Latinerkvarteret. Måske en sen film på en vinteraften.","s-ostforparadis","Oplevelse"],
+  ["GårdCafeen","En skjult café i en baggård i Latinerkvarteret, med overdækket gårdhave og varmelamper. Et bud på morgenkaffe eller en pause.","s-gaardcafeen","Café"],
   ["Hærværk","Stearinlys, fåreskind og et menukort, Michelin-guidens inspektører har gjort til en favorit. Et bud på lørdagens middag.","s-haervaerk","Middag"],
-  ["Den Gamle By","Gamle gader og butikker fra forskellige tider, også en hel gade fra 70'erne. Hvis vi har tid søndag.","s-gamleby","Oplevelse"]]},
- plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.30","Tilbage til Aarhus"],["15.10","Magpie Lane og Latinerkvarteret"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag, fx på Hærværk"]]],
+  ["Mefisto","Et gammelt hus på en brostensgade i Latinerkvarteret, med en lille lukket gårdhave. Et andet bud på middag.","s-mefisto","Middag"],
+  ["Drinks på St. Pauls Apothek","En cocktailbar i et gammelt apotek i Jægergårdsgade. Et sted at starte eller slutte aftenen, hvis vi har lyst.","s-stpauls","Drinks"],
+  ["Sen film i Øst for Paradis","Byens art cinema siden 1978, i en gammel fabriksbygning i Latinerkvarteret. Måske en sen film på en vinteraften.","s-ostforparadis","Oplevelse"]]},
+ plan:[["Lørdag",[["06.40","Vi kører hjemmefra, mens det stadig er mørkt"],["10.00","Habengut, mens udvalget er størst"],["11.15","Vintage Divine på Mejlgade"],["12.00","Videre mod Randers med sandwich i bilen"],["12.40","Real Retro"],["14.20","Tilbage til Aarhus"],["15.00","Magpie Lane Vintage"],["15.30","&Vintage i Studsgade"],["16.44","Solen går ned",1],["17.30","Vi tjekker ind"],["19.00","Middag, fx på Hærværk"]]],
   ["Søndag",[["09.00","Morgenmad"],["10.00","Brugtvare Terminalen i Viby, når de åbner"],["12.35","Habengut igen, nu kan vi prutte"],["13.45","Vi kører hjem med et fyldt bagagerum"]]]],
  stays:[{n:"Villa Provence",img:"villaprovence",ll:[10.2095,56.1556],d:"Et fransk boutiquehotel i Latinerkvarteret med antikke møbler og en gårdhave af Tage Andersen. Vi får champagne og sover midt i byen.",has:["Champagne","Morgenmad","Midt i byen"]},
   {n:"Belle Guldsmeden",img:"belle",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
@@ -691,8 +704,9 @@ const R=[
   tip:"Pop Boutique på Davidshallsgatan ligger få minutters gang væk, hvis vi har lyst til én butik mere.",next:"40 min hjem over broen"}],
  season:{t:"Februar i Skåne",sun:"17.05",sunl:"Solnedgang lørdag 13. februar",items:[
   ["Semla hos Mannz Bageri","Fastelavn er 9. februar, så det er semlesæson. Mannz Bageri vandt Lunds semla-test i 2026. En god måde at starte dagen på.","s-semla","Café"],
-  ["Uret i domkirken","Klokken 12 spiller et 600 år gammelt ur i Lunds domkirke, og de hellige tre konger går forbi. Det tager to minutter.","s-uret","Oplevelse"],
   ["Klostergatans Vin & Delikatess","Ternet gulv, høje buede vinduer og franske klassikere midt i Lund. Et bud på middag, hvis vi sover i byen.","s-klostergatan","Middag"],
+  ["Stäket","Et af Lunds ældste huse fra 1500-tallet, med vinbar i en hvælvet kælder. Et andet bud på middag.","s-staket","Middag"],
+  ["Uret i domkirken","Klokken 12 spiller et 600 år gammelt ur i Lunds domkirke, og de hellige tre konger går forbi. Det tager to minutter.","s-uret","Oplevelse"],
   ["Et slot på en ø","Häckeberga Slott ligger på en ø i en sø, 25 minutter fra Lund. Værd at køre forbi, hvis vi har lyst.","hackeberga","Oplevelse"]]},
  plan:[["Lørdag",[["09.15","Vi kører over broen"],["10.15","Semla hos Mannz Bageri"],["10.45","Erikshjälpen Västerbro"],["12.00","Uret i domkirken spiller"],["12.10","Zimmerdahl ved domkirken"],["13.00","Frokost i Lund"],["14.00","Fyndkällaren"],["15.45","Vi kører mod hotellet"],["17.05","Solen går ned",1],["19.00","Middag"]]],
   ["Søndag",[["08.30","Morgenmad"],["11.00","Reformfurniture på Trollebergs Gård"],["12.30","Trollets Loppis i Malmö"],["14.10","Beyond Retro ved Triangeln"],["15.30","Hjem over broen"]]]],
@@ -730,9 +744,10 @@ const R=[
   w:"Kurateret dametøj og accessories",addr:"Kleine Rainstraße 6, Ottensen",h:"Lørdag 11–17",time:"1 time med kaffe",pay:"Tag kontanter med",
   tip:"Vi bestiller vafler og cappuccino først, for der er ikke mange borde. Kleiderrausch og Mano a Mano ligger fem minutter væk.",next:"6 min ned til Elben"}],
  season:{t:"Februar i Hamborg",sun:"17.26",sunl:"Solnedgang over Elben, 13. februar",items:[
-  ["Gløgg på stranden","Strandperle ved Övelgönne har åbent i weekenderne om vinteren, med varmelamper og gløgg. Et sted at se solen gå ned.","s-strandperle","Oplevelse"],
   ["Franzbrötchen","Hamborgs kanelsnegl. Die kleine Konditorei er et bud på søndagens morgenkaffe.","s-franz","Café"],
   ["Das Weisse Haus","Et lille hvidt lodshus ved Elben i Övelgönne, lige der hvor solen går ned. Et forslag til valentinsmiddag.","s-weissehaus","Middag"],
+  ["Witwenball","En gammel dansesal fra 1920'erne i Eimsbüttel, med dæmpet lys og marmorborde. Et andet bud på middag.","s-witwenball","Middag"],
+  ["Gløgg på stranden","Strandperle ved Övelgönne har åbent i weekenderne om vinteren, med varmelamper og gløgg. Et sted at se solen gå ned.","s-strandperle","Oplevelse"],
   ["Sen film i Zeise Kinos","En biograf i en gammel skibsskruefabrik fra 1869 i Ottensen. Hvis vi orker en film efter middagen.","s-zeise","Oplevelse"]]},
  plan:[["Lørdag",[["05.45","Vi kører hjemmefra"],["08.00","Færgen fra Rødby, morgenmad om bord"],["10.45","Flohmarkt Flohschanze"],["12.15","Picknweight og frokost på Schulterblatt"],["13.45","Vintage Fundgrube"],["15.15","Stilbruch"],["16.20","Klamottensen, vafler og kaffe"],["17.10","Stranden ved Övelgönne med gløgg"],["17.26","Solen går ned",1],["18.30","Vi tjekker ind"],["19.30","Valentinsmiddag, fx i Das Weisse Haus"]]],
   ["Søndag",[["09.00","Morgenmad"],["09.50","Franzbrötchen hos Die kleine Konditorei"],["10.30","Gåtur langs kanalerne i Winterhude"],["12.30","Frokost ved kanalen"],["13.30","Hjem mod færgen"]]]],
@@ -1009,7 +1024,7 @@ function route(r){
   <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>${miniMap(r,p,i)}</div></section>`});
  });
  const se=r.season;
- s.push({lab:se.t,html:`<section class="s season gift"><div><p class="stopn hand2 rv">Om vinteren</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid${se.items.length>4?' s6':''}">${se.items.map(([a,b,k,kd],j)=>`<div><figure class="polf drop" style="--r:${[-3,2.5,-1.5,2,-2.5,1.5][j%6]}deg;--dd:${.4+j*.22}s">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3 class="cap">${esc(a)}</h3></figure>${kd?`<p class="kind rv" style="--d:${5+j}">${esc(kd)}</p>`:''}<p class="rv" style="--d:${5+j}">${esc(b)}</p></div>`).join('')}</div><p class="maybe rv" style="--d:12">Bare idéer. Vi vælger, hvad vi har lyst til.</p></section>`});
+ s.push({lab:se.t,html:`<section class="s season gift"><div><p class="stopn hand2 rv">Om vinteren</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid${se.items.length>4?' s6':''}${se.items.length==5?' s5':''}">${se.items.map(([a,b,k,kd],j)=>`<div><figure class="polf drop" style="--r:${[-3,2.5,-1.5,2,-2.5,1.5][j%6]}deg;--dd:${.4+j*.22}s">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3 class="cap">${esc(a)}</h3></figure>${kd?`<p class="kind rv" style="--d:${5+j}">${esc(kd)}</p>`:''}<p class="rv" style="--d:${5+j}">${esc(b)}</p></div>`).join('')}</div><p class="maybe rv" style="--d:12">Bare idéer. Vi vælger, hvad vi har lyst til.</p></section>`});
  s.push({lab:"Weekenden",html:`<section class="s plan gift"><p class="stopn hand2 rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day drop" style="--r:${j?.5:-.5}deg;--dd:${.3+j*.5}s"><h3>${esc(d)}</h3><div class="drive" style="--dd:${1+j*.5}s"><svg class="car" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 23V17q0-4 5-5l8-1 6-7q2-2 5-2h14q4 0 7 4l5 7q6 1 6 5v5z" fill="#fff" stroke="#2a1a3a" stroke-width="1.4"/><path d="M23.5 5 26 2.6Q27 2 28.5 2h13.5q3 0 5 2.2L47.6 5z" fill="#151311"/><path d="M25 10.5 28.5 6H35v4.5zM37 6h8l3.6 4.5H37z" fill="#A9BFCB"/><circle cx="16" cy="23.5" r="5" fill="#151311"/><circle cx="48" cy="23.5" r="5" fill="#151311"/><circle cx="16" cy="23.5" r="1.8" fill="#ddd"/><circle cx="48" cy="23.5" r="1.8" fill="#ddd"/></svg></div>${x.map(([t,y,sn],k)=>`<div class="step${sn?' sunr':''} rv" style="--d:${8+j*6+k}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
  if(r.stays.length)s.push({lab:"Hvor vi sover",html:`<section class="s stays"><p class="lbl rv">Forslag til natten</p><h2 class="rv" style="--d:1">Hvor skal vi sove?</h2><p class="lede rv" style="--d:2">Et par steder, jeg har fundet til os. Synes du om et af dem, så tryk "Den kan jeg lide". Ellers finder vi ud af det sammen.</p><div class="sr${r.stays.length===2?' sr2':''}">${r.stays.map((x,i)=>`<label class="sc rv" style="--d:${3+i}"><input type="radio" name="stay-${r.id}" value="${i}"${st.stay[r.id]===i?' checked':''}>${ph(x.img,'',0,x.n)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="has">${x.has.map(h=>`<span>${esc(h)}</span>`).join('')}</div><span class="chk"><i></i><b></b></span></label>`).join('')}</div>${r.stays.length>1?`<p class="swipe">Swipe for at se alle ${r.stays.length}</p>`:''}</section>`});
  s.push({lab:"Er det den?",nav:"back",dyn:"decide",html:`<section class="s decide gift"><div class="dz"></div><div class="trio tstack"></div></section>`});
@@ -1034,7 +1049,7 @@ function done(){
  const hs=hp.map(x=>x.n);
  return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Forslag til dato</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
- <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
+ <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Resten finder vi ud af sammen.</p><!-- send-to-me button removed (Emil 2026-12-04) --><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="saveticket">Læg billetten i din telefon</button><button class="ghost" type="button" data-act="cal">Sæt i kalenderen</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
 }
 
@@ -1082,6 +1097,56 @@ function sync(){
  if(c!=='intro')opened=true;
  enter(c,i);
 }
+/* save the ticket like a concert ticket on the phone (Emil 2026-12-04) */
+function tripDates(r){const m=/(\d+)\.–(\d+)\. (januar|februar|marts) (\d{4})/.exec(r.when);if(!m)return null;const mo={januar:1,februar:2,marts:3}[m[3]];return{y:+m[4],m:mo,a:+m[1],b:+m[2]}}
+function drawPass(r,hp){
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#7a2a4a');bg.addColorStop(1,'#4a1830');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ const heart=(x,y,z)=>{g.beginPath();g.moveTo(x,y+z*.3);g.bezierCurveTo(x,y,x-z*.5,y,x-z*.5,y+z*.3);g.bezierCurveTo(x-z*.5,y+z*.6,x,y+z*.75,x,y+z);g.bezierCurveTo(x,y+z*.75,x+z*.5,y+z*.6,x+z*.5,y+z*.3);g.bezierCurveTo(x+z*.5,y,x,y,x,y+z*.3);g.fill()};
+ g.fillStyle='rgba(246,220,210,.12)';for(let y=20;y<H;y+=66)for(let x=(y/66%2?33:0)+20;x<W;x+=66)heart(x,y,22);
+ const rr=(x,y,w,h,q)=>{g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath()};
+ const wrap=(t,x,y,mw,lh,max=9)=>{const w=String(t).split(' ');let l='',n=0;for(const s of w){const q=l?l+' '+s:s;if(g.measureText(q).width>mw&&l){g.fillText(l,x,y);y+=lh;l=s;if(++n>=max)return y}else l=q}if(l)g.fillText(l,x,y);return y+lh};
+ g.textAlign='center';g.fillStyle='#F7D9A8';g.font='700 84px Caveat';g.fillText('Til Monice ♥',W/2,200);
+ const X=90,Y=270,PW=W-180,PH=1500,band=190,cut=Y+1130;
+ g.save();g.shadowColor='rgba(20,4,10,.5)';g.shadowBlur=70;g.shadowOffsetY=30;g.fillStyle='#F6F3EE';rr(X,Y,PW,PH,44);g.fill();g.restore();
+ // notches at perforation
+ 
+ g.save();rr(X,Y,PW,PH,44);g.clip();g.fillStyle='#5B1F3A';g.fillRect(X,Y,PW,band);
+ g.fillStyle='rgba(246,220,210,.10)';for(let y=Y+16;y<Y+band;y+=44)for(let x=X+(y/44%2?22:0)+10;x<X+PW;x+=44)heart(x,y,14);g.restore();
+ g.textAlign='left';g.fillStyle='#F7D9A8';g.font='500 28px Archivo';g.fillText('VINTAGE SHOPPING FOR OS TO',X+70,Y+82);
+ g.fillStyle='#F6F3EE';g.font='italic 52px "Instrument Serif"';g.fillText('Weekendtur · 2027',X+70,Y+148);
+ g.textAlign='right';g.fillStyle='#F7D9A8';g.font='700 64px Caveat';g.fillText('2 billetter',X+PW-70,Y+128);
+ g.textAlign='left';let y=Y+band+150;const L=X+70,CW=PW-140;
+ g.fillStyle='#7A7269';g.font='500 26px Archivo';g.fillText('HEADLINER',L,y-80);
+ g.fillStyle='#151311';g.font='118px "Instrument Serif"';y=wrap(r.n,L,y+10,CW,112,2)+10;
+ const d=tripDates(r),mn=['','JAN','FEB','MAR'];
+ const cell=(k,v,x,yy,w)=>{g.fillStyle='#7A7269';g.font='500 24px Archivo';g.fillText(k,x,yy);g.fillStyle='#151311';g.font='400 40px Archivo';return wrap(v,x,yy+54,w,50,2)};
+ g.strokeStyle='rgba(21,19,17,.14)';g.lineWidth=2;g.beginPath();g.moveTo(L,y-30);g.lineTo(L+CW,y-30);g.stroke();
+ const h2=CW/2-20;let y1=cell('DATO',d?`${d.a}.–${d.b}. ${mn[d.m].toLowerCase()}. ${d.y}`:r.when,L,y+30,h2);
+ let y2=cell('DØRENE ÅBNER',(r.plan&&r.plan[0][1][1]?r.plan[0][1][1][0]:'10.00')+' lørdag',L+CW/2+20,y+30,h2);y=Math.max(y1,y2)+30;
+ y1=cell('FØRSTE STOP',r.places[0].n,L,y,h2);y2=cell('PLADS',' Passagersædet',L+CW/2+20,y,h2);y=Math.max(y1,y2)+30;
+ cell('ØNSKELISTE',hp.length?hp.join(', '):'Vi tager dem alle',L,y,CW);
+ g.fillStyle=bg;[X,X+PW].forEach(x=>{g.beginPath();g.arc(x,cut,34,0,7);g.fill()});g.setLineDash([16,14]);g.strokeStyle='rgba(91,31,58,.45)';g.lineWidth=4;g.beginPath();g.moveTo(X+50,cut);g.lineTo(X+PW-50,cut);g.stroke();g.setLineDash([]);
+ // decorative barcode
+ let sd=[...r.id].reduce((a,ch)=>a*31+ch.charCodeAt(0),7)>>>0;const rnd=()=>(sd=(sd*1103515245+12345)>>>0)/4294967296;
+ let bx=L,by=cut+90;g.fillStyle='#151311';while(bx<L+CW-260){const w=2+Math.floor(rnd()*4)*3;g.fillRect(bx,by,w,150);bx+=w+3+Math.floor(rnd()*3)*3}
+ g.fillStyle='#7A7269';g.font='500 24px Archivo';g.fillText('GÆLDER FOR TO · '+r.id.toUpperCase()+'-2027',L,by+200);
+ g.save();g.translate(X+PW-160,cut+175);g.rotate(-.25);g.strokeStyle='#5B1F3A';g.lineWidth=5;g.beginPath();g.arc(0,0,92,0,7);g.stroke();g.lineWidth=2.5;g.beginPath();g.arc(0,0,78,0,7);g.stroke();g.fillStyle='#5B1F3A';g.textAlign='center';g.textBaseline='middle';g.font='italic 48px "Instrument Serif"';g.fillText('Aftalt',0,2);g.restore();
+ g.textAlign='center';g.fillStyle='rgba(246,243,238,.7)';g.font='italic 40px "Instrument Serif"';g.fillText('Datoer og steder er forslag. Vi finder ud af det sammen.',W/2,H-90);
+ return c}
+async function saveTicket(btn){
+ const r=R.find(x=>st.pick&&x.id===st.pick.r);if(!r)return;const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]).map(x=>x.n);
+ try{await Promise.all(['118px "Instrument Serif"','italic 52px "Instrument Serif"','500 28px Archivo','400 40px Archivo','700 84px Caveat'].map(f=>document.fonts.load(f)))}catch(e){}
+ const tk=btn.closest('section').querySelector('.ticket');
+ if(tk&&tk.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){await tk.animate([{transform:'none',opacity:1},{transform:'translateY(-14px) rotate(-2deg) scale(1.03)',opacity:1,offset:.25},{transform:'translateY(70vh) rotate(4deg) scale(.35)',opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.75,0)'}).finished;tk.animate([{transform:'translateY(-30px) scale(.96)',opacity:0},{transform:'none',opacity:1}],{duration:600,delay:300,easing:'cubic-bezier(.2,.9,.3,1.2)',fill:'backwards'})}
+ const c=drawPass(r,hp);const blob=await new Promise(res=>c.toBlob(res,'image/png'));const name='billet-'+r.id+'.png';const f=new File([blob],name,{type:'image/png'});
+ btn.textContent='Billetten ligger i din telefon ♥';
+ if(coarse.matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function addCal(){
+ const r=R.find(x=>st.pick&&x.id===st.pick.r);if(!r)return;const d=tripDates(r);if(!d)return;const p=n=>String(n).padStart(2,'0');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//vintage for os to//DA','BEGIN:VEVENT','UID:'+r.id+'-2027@vintage-for-os-to','DTSTAMP:20261204T120000Z','DTSTART;VALUE=DATE:'+d.y+p(d.m)+p(d.a),'DTEND;VALUE=DATE:'+d.y+p(d.m)+p(d.b+1),'SUMMARY:Vintage shopping for os to: '+r.n,'DESCRIPTION:Første stop: '+r.places[0].n+'. Datoen er et forslag.','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download='vintage-'+r.id+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 stage.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('on'))app.classList.toggle('scr',t.scrollTop>30)},true);
 addEventListener('popstate',sync);addEventListener('hashchange',sync);
 nextB.addEventListener('click',next);prevB.addEventListener('click',prev);
@@ -1099,6 +1164,8 @@ stage.addEventListener('click',e=>{
   if(t==='replay'){const w=act.closest('.pw');if(w){w.classList.remove('play');void w.offsetWidth;w.classList.add('play')}return}if(t==='unwrap')unwrap();else if(t==='next')next();
   else if(t==='stays')show(S.length-2);else if(t==='choose'){st.pick={r:chap,s:st.stay[chap]};save();enter('valgt',0,1)}else if(t==='routes')enter('ruter',0,1);
   else if(t==='restay')enter(st.pick.r,build(st.pick.r).length-2);
+  else if(t==='saveticket'){saveTicket(act);return}
+  else if(t==='cal'){addCal();return}
   else if(t==='copy'){const m=S[0].msg;if(navigator.share&&coarse.matches){navigator.share({text:m}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>{act.textContent='Kopieret. Send det til mig'}).catch(()=>{act.outerHTML=`<p class="msg" style="user-select:all;border:1px solid rgba(246,243,238,.3);padding:14px 16px;border-radius:6px">${esc(m)}</p>`})}
   return}
  if(e.target.closest('a,button,label,input,.sr,.mbox'))return;
