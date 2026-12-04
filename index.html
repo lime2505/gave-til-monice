@@ -984,14 +984,14 @@ function mapFilm(){
 <defs><filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="psh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-opacity=".28"/></filter>
 <pattern id="wav" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M4,14q8,-6 16,0t16,0" fill="none" stroke="#9FB2B0" stroke-width="1.1" opacity=".55"/></pattern></defs>
 <g class="cam"><rect x="-1600" y="-1400" width="4400" height="3900" fill="#CBD6D3"/><rect x="-1600" y="-1400" width="4400" height="3900" fill="url(#wav)"/>
-<g filter="url(#rough)" stroke="${INK}" stroke-width="1.3" stroke-opacity=".55" stroke-linejoin="round">${land}</g>
+<g data-was-filter="rough" stroke="${INK}" stroke-width="1.3" stroke-opacity=".55" stroke-linejoin="round">${land}</g>
 <g class="mlab"><text x="140" y="470">Danmark</text><text x="900" y="250">Sverige</text><text x="770" y="1030">Tyskland</text></g>
 <g class="slab"><text x="600" y="240">Kattegat</text><text x="930" y="780">Østersøen</text><text x="70" y="420">Nordsøen</text></g>
 <g transform="translate(1110,130)" class="rose"><path d="M0,-38L7,-7L38,0L7,7L0,38L-7,7L-38,0L-7,-7Z" fill="#F3ECDF" stroke="${INK}" stroke-width="1.3"/><path d="M0,-38L7,-7L0,0Z M38,0L7,7L0,0Z M0,38L-7,7L0,0Z M-38,0L-7,-7L0,0Z" fill="${INK}" opacity=".75"/><text y="-46" text-anchor="middle">N</text></g>
 ${routes}
 <g transform="translate(${(P.rodby[0]+P.puttgarden[0])/2+18},${(P.rodby[1]+P.puttgarden[1])/2})"><g class="ferry"><path d="M-14,0h28l-5,8h-18z" fill="#2C4466"/><rect x="-6" y="-8" width="12" height="8" fill="#FBF8F3" stroke="#2C4466" stroke-width="1.5"/></g></g>
 <g transform="translate(${os[0]},${os[1]})"><g class="os"><circle r="22" fill="#FBF8F3" stroke="${INK}" stroke-width="1.5"/><path d="M0,8C-5,4 -10,0.5 -9.6,-4.5C-9.3,-8.3 -5.8,-9.7 -3.2,-8.5C-1.5,-7.8 -.4,-6.1 0,-4.8C.5,-6.3 1.7,-8.1 3.7,-8.7C6.6,-9.6 9.7,-7.8 9.6,-4.1C9.4,1.2 4,4.6 0,8Z" fill="#a3274a"/><text y="40" text-anchor="middle" class="svo">os to</text></g></g>
-${pins}<g filter="url(#psh)">${pols}</g></g></svg>`;
+${pins}<g data-was-filter="psh">${pols}</g></g></svg>`;
 }
 function mapSlide(){
  return {lab:"Ruterne",nextLab:"Se de tre ruter",html:`<section class="s film mapf"><div class="fh"><p class="lbl rv">Sådan gør du</p><h2 class="rv" style="--d:1">Tre ruter. <em>Du vælger én.</em></h2></div><div class="pw play"><div class="scene">${mapFilm()}</div><div class="fc">${capsHTML('mc',MAP_CAPS,MAP_T)}${REPLAY}</div></div><p class="small hint-t mhint"><span class="touch">Tryk i højre kant af skærmen eller swipe for at bladre videre.</span><span class="mouse">Brug pilene på tastaturet eller knappen nederst.</span></p></section>`};
