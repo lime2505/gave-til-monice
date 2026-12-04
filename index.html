@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..700&family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;600&display=swap">
 <style>
 /* Skattejagt v4. Quiet stone paper, ink type, photos carry the colour. One route accent each. */
-:root{--paper:#EAE6DF;--bone:#F6F3EE;--ink:#151311;--mute:#7A7269;--line:rgba(21,19,17,.14);--plum:#5B1F3A;--acc:#151311;--ease:cubic-bezier(.2,.7,.1,1);--sf:'Instrument Serif',Georgia,serif}
+:root{--giftbg:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%3E%3Cg%20fill%3D%22%23f6dcd2%22%20fill-opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M11%2014.5c-2.6-2-4.5-3.6-4.5-5.6%200-1.4%201-2.4%202.3-2.4.9%200%201.7.5%202.2%201.3.5-.8%201.3-1.3%202.2-1.3%201.3%200%202.3%201%202.3%202.4%200%202-1.9%203.6-4.5%205.6z%22/%3E%3Cpath%20d%3D%22M33%2036.5c-2.6-2-4.5-3.6-4.5-5.6%200-1.4%201-2.4%202.3-2.4.9%200%201.7.5%202.2%201.3.5-.8%201.3-1.3%202.2-1.3%201.3%200%202.3%201%202.3%202.4%200%202-1.9%203.6-4.5%205.6z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23f6dcd2%22%20fill-opacity%3D%22.3%22%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2211%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2233%22%20r%3D%221.1%22/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px,radial-gradient(110% 85% at 50% 40%,transparent 40%,rgba(30,6,14,.45)),linear-gradient(165deg,#8e3450,#6d2440 55%,#561a2f);--paper:#EAE6DF;--bone:#F6F3EE;--ink:#151311;--mute:#7A7269;--line:rgba(21,19,17,.14);--plum:#5B1F3A;--acc:#151311;--ease:cubic-bezier(.2,.7,.1,1);--sf:'Instrument Serif',Georgia,serif}
 .t-aarhus{--acc:#9A6420}.t-skaane{--acc:#8A3324}.t-hamburg{--acc:#2C4466}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:400 15px/1.55 Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -114,7 +114,7 @@ a{color:inherit}
 .say .big em{font-style:italic}
 .say .small{max-width:44ch;font-size:17px;margin:34px 0 0}
 /* ---------- intro films ---------- */
-.s.film{--cr:#F6EDE6;color:var(--cr);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2244%22%20height%3D%2244%22%3E%3Cg%20fill%3D%22%23f6dcd2%22%20fill-opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M11%2014.5c-2.6-2-4.5-3.6-4.5-5.6%200-1.4%201-2.4%202.3-2.4.9%200%201.7.5%202.2%201.3.5-.8%201.3-1.3%202.2-1.3%201.3%200%202.3%201%202.3%202.4%200%202-1.9%203.6-4.5%205.6z%22/%3E%3Cpath%20d%3D%22M33%2036.5c-2.6-2-4.5-3.6-4.5-5.6%200-1.4%201-2.4%202.3-2.4.9%200%201.7.5%202.2%201.3.5-.8%201.3-1.3%202.2-1.3%201.3%200%202.3%201%202.3%202.4%200%202-1.9%203.6-4.5%205.6z%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23f6dcd2%22%20fill-opacity%3D%22.3%22%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2211%22%20r%3D%221.1%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%2233%22%20r%3D%221.1%22/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px,radial-gradient(110% 85% at 50% 40%,transparent 40%,rgba(30,6,14,.45)),linear-gradient(165deg,#8e3450,#6d2440 55%,#561a2f);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,24px);padding-top:88px}
+.s.film{--cr:#F6EDE6;color:var(--cr);background:var(--giftbg);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,24px);padding-top:88px}
 .film .lbl{color:rgba(246,237,230,.72)}
 .film .fh h2{font:400 clamp(28px,3.2vw,48px)/1.04 var(--sf);letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
 .film .fh h2 em{font-style:italic}
@@ -426,6 +426,112 @@ a{color:inherit}
  .stamp{right:-4px;top:12px;width:70px;height:70px;font-size:16px}
  .pola figure{width:90px}
 }
+/* ---- gift world: plum heart paper, cream polaroids, handwriting (matches cover + films) ---- */
+.s.gift{--cr:#F6EDE6;color:var(--cr);background:var(--giftbg);background-color:#6d2440}
+.gift .lbl{color:rgba(246,237,230,.72)}
+.polf{position:relative;margin:0;background:#fbf8f2;padding:10px 10px 0;box-shadow:0 18px 40px rgba(25,4,12,.45),0 2px 6px rgba(25,4,12,.3);rotate:var(--r,-2deg);transition:rotate .6s var(--ease),translate .6s var(--ease)}
+.polf::before{content:'';position:absolute;z-index:2;top:-12px;left:50%;width:74px;height:24px;margin-left:-37px;background:rgba(234,222,196,.82);transform:rotate(-4deg);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.polf .ph,.place.gift .pp .polf .ph{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5}
+.polf .ph.ttv{padding-top:0}
+.polf .cap{display:block;font:600 clamp(24px,2.2vw,32px)/1.05 'Caveat',cursive;color:#2a1a3a;text-align:center;padding:10px 6px 14px;margin:0;letter-spacing:0}
+.s.pick.gift{display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,34px);padding:88px 5vw 40px}
+.pkh{text-align:center}
+.pkh .hand{color:#F7D9A8;transform:rotate(-2deg)}
+.pks{display:grid;grid-template-columns:repeat(3,1fr);gap:4vw;width:100%;max-width:1180px;margin:0 auto}
+.s.pick.gift .pn{overflow:visible;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--cr)}
+.s.pick.gift .pn::after{content:none}
+.s.pick.gift .pn .polf{width:clamp(190px,calc((100vh - 390px) * .78),330px)}
+.s.pick.gift .pn:nth-child(1) .polf{--r:-3deg}.s.pick.gift .pn:nth-child(2) .polf{--r:2deg}.s.pick.gift .pn:nth-child(3) .polf{--r:-1.5deg}
+.s.pick.gift .pn:hover .polf,.s.pick.gift .pn:focus-visible .polf{rotate:0deg;translate:0 -8px}
+.s.pick.gift .pn .tx{padding:22px 0 0;max-width:34ch}
+.s.pick.gift .pn p{opacity:.9;margin:8px auto 16px}
+.s.pick.gift .pn .more{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(246,237,230,.5);border-radius:999px;padding:9px 16px;transition:background .3s,color .3s}
+.s.pick.gift .pn:hover .more{background:var(--cr);color:#5B1F3A}
+.s.pick.gift .mine{top:-16px;left:auto;right:-14px;z-index:3;background:#F7D9A8;color:#5B1F3A;transform:rotate(6deg)}
+.place.gift .pp{display:grid;place-items:center;padding:100px 2vw 110px 6vw}
+.place.gift .pp::after{content:none}
+.place.gift .pp .polf{width:100%;max-width:min(540px,calc((100vh - 290px) * .8))}
+.place.gift .pt{align-self:start;margin:100px 6vw 150px 2vw;padding:40px 44px 44px;max-width:640px;color:var(--ink);background:repeating-linear-gradient(90deg,rgba(120,90,50,.025) 0 1px,transparent 1px 3px),linear-gradient(160deg,#fdf9f1,#efe5d3);border-radius:6px;box-shadow:0 22px 50px rgba(25,4,12,.45)}
+.place.gift .pt .lbl{color:var(--mute)}
+.stopn{font:600 30px/1 'Caveat',cursive;color:var(--plum);margin:0 0 8px;transform:rotate(-2deg);transform-origin:0 50%}
+@media (max-width:820px){
+ .s.pick.gift{display:block;padding:78px 22px calc(110px + env(safe-area-inset-bottom))}
+ .pkh{margin-bottom:22px}
+ .pks{grid-template-columns:1fr;gap:30px}
+ .s.pick.gift .pn{flex-direction:row;align-items:center;text-align:left;gap:20px}
+ .s.pick.gift .pn:nth-child(2){flex-direction:row-reverse;text-align:right}
+ .s.pick.gift .pn .polf{width:41vw;flex:none;padding:7px 7px 0}
+ .s.pick.gift .pn .polf::before{width:50px;height:18px;margin-left:-25px;top:-9px}
+ .s.pick.gift .pn .cap{font-size:21px;padding:6px 2px 9px}
+ .s.pick.gift .pn .tx{padding:0}
+ .s.pick.gift .pn .lbl{font-size:10px;letter-spacing:.1em;white-space:nowrap}
+ .s.pick.gift .pn p{font-size:13.5px;margin:4px 0 12px}
+ .s.pick.gift .pn .more{padding:7px 13px}
+ .place.gift .pp{position:relative;height:auto;padding:78px 36px 4px}
+ .place.gift .pp .polf{max-width:none}
+ .place.gift .pp .polf .ph{aspect-ratio:1/1}
+ .place.gift .pt{margin:20px 12px calc(120px + env(safe-area-inset-bottom));padding:26px 20px}
+}
+/* gift world, part 2: title, maps, season, plan, decide, ticket */
+@keyframes drop{0%{opacity:0;scale:1.22;translate:0 -46px}55%{opacity:1}100%{opacity:1;scale:1;translate:0 0}}
+.drop{opacity:0}
+.s.on .drop{animation:drop .95s cubic-bezier(.2,.8,.25,1) both var(--dd,0s)}
+.hand2{color:#F7D9A8}
+.gift h1,.gift h2{color:var(--cr)}
+.tstack{display:grid;place-items:center;min-height:min(70vh,640px)}
+.tstack>.polf{grid-area:1/1;width:clamp(210px,calc((100vh - 380px) * .72),370px)}
+.tstack>.polf:nth-last-child(3){left:-24%;top:-7%;width:clamp(160px,calc((100vh - 380px) * .55),280px)}
+.tstack>.polf:nth-last-child(2){left:24%;top:9%;width:clamp(160px,calc((100vh - 380px) * .55),280px)}
+.s.title.gift{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:90px 6vw 110px}
+.s.title.gift::after{content:none}
+.s.title.gift .tx{padding:0;text-shadow:none;max-width:620px}
+.s.title.gift h1{font-size:clamp(46px,5.6vw,92px);margin:10px 0 18px}
+.s.title.gift .lede{opacity:.92}
+.s.title.gift .specs{border-color:rgba(246,237,230,.28)}
+.mapsl.gift .lede,.mapsl.gift .legend .tw,.mapsl.gift .legend .dr,.mapsl.gift .legend li.st{color:rgba(246,237,230,.68)}
+.mapsl.gift .legend,.mapsl.gift .legend li{border-color:rgba(246,237,230,.2)}
+.mapsl.gift .dia{background:var(--cr)}.mapsl.gift .dot{border-color:var(--cr)}
+.mapsl.gift .mbox{box-shadow:0 0 0 10px #fbf8f2,0 24px 60px rgba(25,4,12,.55);border-radius:2px;rotate:-.7deg}
+.mapsl.gift .legend .n{box-shadow:0 0 0 2px #fbf8f2}
+.s.on.mapsl.gift .mbox{animation:drop 1s cubic-bezier(.2,.8,.25,1) both .25s}
+.season.gift .sun b{font:600 clamp(70px,8vw,120px)/1 'Caveat',cursive;color:#F7D9A8;letter-spacing:0}
+.season.gift .sun span{color:rgba(246,237,230,.7)}
+.season.gift .sgrid{gap:34px 3.4vw}
+.season.gift .sgrid>div{border:0;padding:0}
+.season.gift .sgrid .polf .ph{height:clamp(110px,19vh,180px);aspect-ratio:auto;margin:0}
+.season.gift .sgrid .cap{font-size:clamp(22px,1.9vw,28px)}
+.season.gift .sgrid p{margin:14px 0 0;opacity:.9}
+.plan.gift .days{gap:4vw;max-width:1100px}
+.plan.gift .day{padding:26px 30px 24px;color:var(--ink);background:repeating-linear-gradient(90deg,rgba(120,90,50,.025) 0 1px,transparent 1px 3px),linear-gradient(160deg,#fdf9f1,#efe5d3);border-radius:6px;box-shadow:0 22px 50px rgba(25,4,12,.45);rotate:var(--r)}
+.plan.gift .day h3{font:600 36px/1 'Caveat',cursive;color:var(--plum);margin:0}
+.plan.gift .step{border-color:var(--line)}
+.drive{position:relative;height:34px;margin:6px 0 10px;border-bottom:2px dashed rgba(91,31,58,.28)}
+.drive .car{position:absolute;left:0;bottom:-3px;width:58px}
+.drive.home .car{left:auto;right:0;scale:-1 1}
+.s.on .drive .car{animation:carx 2.8s cubic-bezier(.5,0,.3,1) both var(--dd,1s)}
+.s.on .drive.home .car{animation-name:carh}
+@keyframes carx{from{left:0}to{left:calc(100% - 58px)}}
+@keyframes carh{from{right:0}to{right:calc(100% - 58px)}}
+.decide.gift .sum{opacity:.92}
+.decide.gift .ghost{border-color:rgba(246,237,230,.45);color:var(--cr)}
+.gift .trio{height:auto;gap:0;grid-template:none}
+.gift .trio .ph:first-child{grid-row:auto}
+.done.gift .pola figcaption{font:600 19px/1.1 'Caveat',cursive;color:#2a1a3a}
+.done.gift .fin{color:var(--cr)}
+.done.gift .lbl{color:rgba(246,237,230,.7)}
+.done.gift .tk h2{color:var(--ink)}.done.gift .pola figure{transform:none;rotate:var(--r)}.done.gift .tk .lbl{color:var(--mute)}
+.gift .tag,.gift .mbox{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.drop{opacity:1}.s.on .drop,.s.on .drive .car{animation:none}}
+@media (max-width:820px){
+ .s.title.gift{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:80px 22px calc(120px + env(safe-area-inset-bottom))}
+ .tstack{min-height:46vh;width:100%}
+ .tstack>.polf{width:52vw}
+ .tstack>.polf:nth-last-child(3),.tstack>.polf:nth-last-child(2){width:38vw}
+ .s.title.gift h1{font-size:44px}
+ .season.gift .sgrid{gap:30px}
+ .season.gift .sgrid .polf .ph{height:44vw}
+ .plan.gift .day{padding:22px 20px}
+}
 </style>
 </head>
 <body>
@@ -444,7 +550,7 @@ a{color:inherit}
 <script>
 {
 const R=[
-{id:"aarhus",no:"01",tone:"Jylland",n:"Aarhus og Habengut",kick:"Rute 01 · Aarhus og Randers",cover:"habengut2",panel:"by-aarhus",
+{id:"aarhus",no:"01",tone:"Jylland",n:"Aarhus og Habengut",kick:"Rute 01 · Aarhus og Randers",cover:"habengut2",panel:"by-aarhus2",
  short:"Et loppemarked i en rå godshal, vintage fra Paris og en retrohal i Randers.",
  lede:"Jeg har valgt den weekend, hvor Habengut holder marked i den gamle godshal på Godsbanen. Resten af tiden går vi på jagt efter vintagetøj i Latinerkvarteret og kører en tur til en retrohal på over 1.000 m² i Randers.",
  facts:[["Hvornår","30.–31. jan eller 13.–14. mar"],["Køretid","3 timer hver vej"],["Mest","Tøj og ting til hjemmet"],["Stop","4 steder"]],
@@ -479,7 +585,7 @@ const R=[
  stays:[{n:"Villa Provence",img:"villaprovence",ll:[10.2095,56.1556],d:"Et fransk boutiquehotel i Latinerkvarteret med antikke møbler og en gårdhave af Tage Andersen. Vi får champagne og sover midt i byen.",has:["Champagne","Morgenmad","Midt i byen"]},
   {n:"Belle Guldsmeden",img:"belle",ll:[10.2135,56.1438],d:"Økologisk og roligt, med planter overalt og et lyst orangeri, hvor vi kan sidde med en kop te om aftenen.",has:["Orangeri","Roligt","Morgenmad"]}]},
 
-{id:"skaane",no:"02",tone:"Sverige",n:"Skåne, slot og design",kick:"Rute 02 · Lund og Malmö",cover:"hackeberga",panel:"by-lund",
+{id:"skaane",no:"02",tone:"Sverige",n:"Skåne, slot og design",kick:"Rute 02 · Lund og Malmö",cover:"hackeberga",panel:"by-skaane2",
  short:"Antikkældre og svensk design i Lund, måske en nat på et slot, og vintage i Malmö.",
  lede:"Et lille udlandseventyr over broen, skat. Lørdag går vi rundt i Lunds gamle gader mellem antikkældre, svensk design og vintagetøj. Om aftenen kan vi sove på et slot, der ligger på sin egen ø, og søndag tager vi en designgård, en stor loppehal og vintage i Malmö på vejen hjem.",
  facts:[["Hvornår","13.–14. februar, valentinsweekenden"],["Køretid","1 time over broen"],["Mest","Lamper, design og tøj"],["Stop","6 steder"]],
@@ -808,26 +914,27 @@ function intro(){
  Object.assign(mapSlide(),{dark:1})];
 }
 function picker(){
- return [{lab:"Ruterne",nav:false,dark:1,html:`<section class="s pick">${R.map((r,i)=>`<a class="pn t-${r.id}" href="#${r.id}" data-route="${r.id}">${ph(r.panel,'',i,'')}${st.pick&&st.pick.r===r.id?'<span class="mine">Dit valg</span>':''}<div class="tx"><p class="lbl rv" style="--d:${i+2}"><span class="sw"></span>Rute ${r.no} · ${esc(r.tone)}</p><h2 class="rv" style="--d:${i+3}">${esc(r.n)}</h2><p class="rv" style="--d:${i+4}">${esc(r.short)}</p><span class="more rv" style="--d:${i+5}">Se ruten</span></div></a>`).join('')}</section>`}];
+ return [{lab:"Ruterne",nav:false,dark:1,html:`<section class="s pick gift"><div class="pkh"><p class="hand rv" style="--d:1">Hvor skal vi hen?</p></div><div class="pks">${R.map((r,i)=>`<a class="pn t-${r.id}" href="#${r.id}" data-route="${r.id}"><figure class="polf rv" style="--d:${i*2+2}">${ph(r.panel,'',i,'')}<h2 class="cap">${esc(r.n)}</h2>${st.pick&&st.pick.r===r.id?'<span class="mine">Dit valg</span>':''}</figure><div class="tx rv" style="--d:${i*2+3}"><p class="lbl"><span class="sw"></span>Rute ${r.no} · ${esc(r.tone)}</p><p>${esc(r.short)}</p><span class="more">Se ruten</span></div></a>`).join('')}</div></section>`}];
 }
 function route(r){
  const s=[];
- s.push({lab:r.n,dark:1,photo:1,nextLab:"Se ruten på kortet",html:`<section class="s title">${ph(r.cover,'',0,r.n)}<div class="tx"><p class="lbl rv" style="--d:2"><span class="sw"></span>${esc(r.kick)}</p><h1 class="rv" style="--d:3">${esc(r.n)}</h1><p class="lede rv" style="--d:4">${esc(r.lede)}</p><div class="specs rv" style="--d:5">${r.facts.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div></section>`});
+ const bk=r.places.filter(x=>x.img.length&&x.img[0]!==r.cover).slice(0,2).map(x=>x.img[0]);
+ s.push({lab:r.n,dark:1,nextLab:"Se ruten på kortet",html:`<section class="s title gift"><div class="tx"><p class="stopn hand2 rv" style="--d:1">Rute ${r.no}</p><p class="lbl rv" style="--d:2"><span class="sw"></span>${esc(r.kick.replace(/^Rute \d+ · /,''))}</p><h1 class="rv" style="--d:3">${esc(r.n)}</h1><p class="lede rv" style="--d:4">${esc(r.lede)}</p><div class="specs rv" style="--d:5">${r.facts.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div></div><div class="tstack">${bk.map((k,j)=>`<figure class="polf drop" style="--r:${[7,-8][j]}deg;--dd:${.35+j*.3}s">${ph(k,'',0,'')}</figure>`).join('')}<figure class="polf drop" style="--r:-2deg;--dd:1s">${ph(r.cover,'',0,r.n)}<figcaption class="cap">${esc(r.n)}</figcaption></figure></div></section>`});
  r.maps.forEach((mp,mi)=>{
   const ids=r.places.map((p,i)=>i).filter(i=>MAPS[mp.m]&&inMap(mp.m,r.places[i].ll));
   const last=mi===r.maps.length-1;
-  s.push({lab:mp.t,nextLab:last?'Første stop: '+r.places[0].n:'Zoom ind: '+r.maps[mi+1].t,html:`<section class="s mapsl"><div><p class="lbl rv">${mi?'Kort':'To dage, '+r.places.length+' stop'}</p><h2 class="rv" style="--d:1">${esc(mp.t)}</h2><p class="lede rv" style="--d:2">${esc(mp.sub)}</p><ol class="legend rv" style="--d:3">${ids.map(i=>{const p=r.places[i];return `<li><button type="button" data-goto="${r.maps.length+1+i}"><span class="n">${i+1}</span><span><span class="nm">${esc(p.n)}</span><br><span class="tw">${esc(p.t)} · ${esc(p.h)}</span></span><span></span></button></li>`}).join('')}<li class="st lg-sty"><span class="dia"></span>Hotelforslag</li><li class="st lg-poi"><span class="dot"></span>Mad og kaffe undervejs</li></ol></div><div class="mwrap rv" style="--d:2">${routeMap(r,mi)}</div></section>`});
+  s.push({lab:mp.t,nextLab:last?'Første stop: '+r.places[0].n:'Zoom ind: '+r.maps[mi+1].t,html:`<section class="s mapsl gift"><div><p class="lbl rv">${mi?'Kort':'To dage, '+r.places.length+' stop'}</p><h2 class="rv" style="--d:1">${esc(mp.t)}</h2><p class="lede rv" style="--d:2">${esc(mp.sub)}</p><ol class="legend rv" style="--d:3">${ids.map(i=>{const p=r.places[i];return `<li><button type="button" data-goto="${r.maps.length+1+i}"><span class="n">${i+1}</span><span><span class="nm">${esc(p.n)}</span><br><span class="tw">${esc(p.t)} · ${esc(p.h)}</span></span><span></span></button></li>`}).join('')}<li class="st lg-sty"><span class="dia"></span>Hotelforslag</li><li class="st lg-poi"><span class="dot"></span>Mad og kaffe undervejs</li></ol></div><div class="mwrap rv" style="--d:2">${routeMap(r,mi)}</div></section>`});
  });
  r.places.forEach((p,i)=>{
   const key=r.id+':'+i,on=!!st.hearts[key];
-  s.push({lab:p.n,photo:1,html:`<section class="s place"><div class="pp">${p.tt?ttv(p.tt,p.n):ph(p.img[0]||'x','',0,p.n)}</div><div class="pt"><p class="lbl rv">Stop ${i+1} af ${r.places.length} · ${esc(p.t)}</p><h2 class="rv" style="--d:1">${esc(p.n)}</h2><button class="heart rv" style="--d:3" type="button" data-heart="${key}" aria-pressed="${on}">${HEART}<span>${on?'Det glæder du dig til':'Det glæder jeg mig til'}</span></button><p class="story rv" style="--d:4">${esc(p.p)}</p>
+  s.push({lab:p.n,dark:1,html:`<section class="s place gift"><div class="pp"><figure class="polf rv" style="--d:1">${p.tt?ttv(p.tt,p.n):ph(p.img[0]||'x','',0,p.n)}<figcaption class="cap">${esc(p.n)}</figcaption></figure></div><div class="pt rv"><p class="stopn">Stop ${i+1} af ${r.places.length}</p><p class="lbl">${esc(p.t)}</p><h2 class="rv" style="--d:1">${esc(p.n)}</h2><button class="heart rv" style="--d:3" type="button" data-heart="${key}" aria-pressed="${on}">${HEART}<span>${on?'Det glæder du dig til':'Det glæder jeg mig til'}</span></button><p class="story rv" style="--d:4">${esc(p.p)}</p>
   <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>${miniMap(r,p,i)}</div></section>`});
  });
  const se=r.season;
- s.push({lab:se.t,html:`<section class="s season"><div><p class="lbl rv">Årstiden</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid">${se.items.map(([a,b,k],j)=>`<div class="rv" style="--d:${3+j}">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>`});
- s.push({lab:"Weekenden",html:`<section class="s plan"><p class="lbl rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day rv" style="--d:${2+j*2}"><h3>${esc(d)}</h3>${x.map(([t,y,sn])=>`<div class="step${sn?' sunr':''}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
+ s.push({lab:se.t,html:`<section class="s season gift"><div><p class="stopn hand2 rv">Om vinteren</p><p class="lbl rv">Årstiden</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid">${se.items.map(([a,b,k],j)=>`<div><figure class="polf drop" style="--r:${[-3,2.5,2,-2.5][j]}deg;--dd:${.4+j*.25}s">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3 class="cap">${esc(a)}</h3></figure><p class="rv" style="--d:${5+j}">${esc(b)}</p></div>`).join('')}</div></section>`});
+ s.push({lab:"Weekenden",html:`<section class="s plan gift"><p class="stopn hand2 rv">Sådan kunne den se ud</p><h2 class="rv" style="--d:1">Weekenden</h2><div class="days">${r.plan.map(([d,x],j)=>`<div class="day drop" style="--r:${j?.5:-.5}deg;--dd:${.3+j*.5}s"><h3>${esc(d)}</h3><div class="drive${j?' home':''}" style="--dd:${1+j*.5}s"><svg class="car" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 23V17q0-4 5-5l8-1 6-7q2-2 5-2h14q4 0 7 4l5 7q6 1 6 5v5z" fill="#fff" stroke="#2a1a3a" stroke-width="1.4"/><path d="M23.5 5 26 2.6Q27 2 28.5 2h13.5q3 0 5 2.2L47.6 5z" fill="#151311"/><path d="M25 10.5 28.5 6H35v4.5zM37 6h8l3.6 4.5H37z" fill="#A9BFCB"/><circle cx="16" cy="23.5" r="5" fill="#151311"/><circle cx="48" cy="23.5" r="5" fill="#151311"/><circle cx="16" cy="23.5" r="1.8" fill="#ddd"/><circle cx="48" cy="23.5" r="1.8" fill="#ddd"/></svg></div>${x.map(([t,y,sn],k)=>`<div class="step${sn?' sunr':''} rv" style="--d:${8+j*6+k}"><span class="t">${esc(t)}</span><span>${esc(y)}</span></div>`).join('')}</div>`).join('')}</div></section>`});
  if(r.stays.length)s.push({lab:"Hvor vi sover",html:`<section class="s stays"><p class="lbl rv">Forslag til natten</p><h2 class="rv" style="--d:1">Hvor skal vi sove?</h2><p class="lede rv" style="--d:2">Et par steder, jeg har fundet til os. Synes du om et af dem, så tryk "Den kan jeg lide". Ellers finder vi ud af det sammen.</p><div class="sr${r.stays.length===2?' sr2':''}">${r.stays.map((x,i)=>`<label class="sc rv" style="--d:${3+i}"><input type="radio" name="stay-${r.id}" value="${i}"${st.stay[r.id]===i?' checked':''}>${ph(x.img,'',0,x.n)}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="has">${x.has.map(h=>`<span>${esc(h)}</span>`).join('')}</div><span class="chk"><i></i><b></b></span></label>`).join('')}</div>${r.stays.length>1?`<p class="swipe">Swipe for at se alle ${r.stays.length}</p>`:''}</section>`});
- s.push({lab:"Er det den?",nav:"back",dyn:"decide",html:`<section class="s decide"><div class="dz"></div><div class="trio"></div></section>`});
+ s.push({lab:"Er det den?",nav:"back",dyn:"decide",html:`<section class="s decide gift"><div class="dz"></div><div class="trio tstack"></div></section>`});
  return s;
 }
 function trioHTML(r){
@@ -835,19 +942,19 @@ function trioHTML(r){
  const pick=st.stay[r.id]!=null?r.stays[st.stay[r.id]].img:null;
  const u=[...new Set([...hs,r.cover,...r.places.filter(x=>x.img.length).map(x=>x.img[0]),...r.stays.map(x=>x.img)])];
  const a=u[0],c=pick&&pick!==a?pick:u.find(k=>k!==a&&r.stays.some(x=>x.img===k))||u[2],b=u.find(k=>k!==a&&k!==c);
- return ph(a,'',0)+ph(b,'',2)+ph(c,'',3);
+ return [b,c,a].filter(Boolean).map((k,j)=>`<figure class="polf drop" style="--r:${[7,-8,-2][j]}deg;--dd:${.3+j*.3}s">${ph(k,'',0)}</figure>`).join('');
 }
 function decideHTML(r){
  const p=st.stay[r.id]!=null?r.stays[st.stay[r.id]]:null;
  const hs=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
- return `<p class="lbl rv">${esc(r.kick)}</p><h2 class="rv" style="--d:1">Er det den?</h2><p class="sum rv" style="--d:2">${esc(r.n)}${p?`, med en nat på ${esc(p.n)}`:''}.${hs.length?` Du har ${hs.length} ${hs.length===1?'sted':'steder'} på ønskelisten.`:''}</p><div class="acts rv" style="--d:3"><button class="go" type="button" data-act="choose">Ja, den tager vi</button><a class="ghost" href="#ruter">Se de andre ruter</a></div>`;
+ return `<p class="stopn hand2 rv">${esc(r.n)}</p><h2 class="rv" style="--d:1">Er det den?</h2><p class="sum rv" style="--d:2">${esc(r.n)}${p?`, med en nat på ${esc(p.n)}`:''}.${hs.length?` Du har ${hs.length} ${hs.length===1?'sted':'steder'} på ønskelisten.`:''}</p><div class="acts rv" style="--d:3"><button class="go" type="button" data-act="choose">Ja, den tager vi</button><a class="ghost" href="#ruter">Se de andre ruter</a></div>`;
 }
 function done(){
  const r=R.find(x=>st.pick&&x.id===st.pick.r);if(!r)return null;
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Hvornår</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
  <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Send mig dit valg, så booker jeg resten. Og det første fund er på mig.</p><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="copy">Send dit svar til mig</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
@@ -869,7 +976,7 @@ function show(i){
  stage.querySelectorAll('.s').forEach((el,j)=>{el.classList.toggle('on',j===i);if(j===i)el.scrollTop=0;el.setAttribute('aria-hidden',j===i?'false':'true');el.inert=j!==i});
  bars.querySelectorAll('i').forEach((b,j)=>b.classList.toggle('on',j<=i));
  if(sl.dyn==='decide'){const r=R.find(x=>x.id===chap);const el=stage.querySelectorAll('.s')[i];el.querySelector('.dz').innerHTML=decideHTML(r);el.querySelector('.trio').innerHTML=trioHTML(r)}
- app.className='t-'+themeOf(chap)+(sl.dark?' dark':'')+(sl.photo?' photo':'')+(chap==='intro'&&i===0&&!opened?' sealed':'');
+ app.className='t-'+themeOf(chap)+(sl.dark||/class="s [^"]*gift/.test(sl.html)?' dark':'')+(sl.photo?' photo':'')+(chap==='intro'&&i===0&&!opened?' sealed':'');
  const nx=S[i+1];
  nav.classList.toggle('hide',sl.nav===false);
  prevB.disabled=i===0&&chap==='intro';
