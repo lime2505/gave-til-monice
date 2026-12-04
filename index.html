@@ -1079,7 +1079,7 @@ function done(){
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Dato</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Datoforslag</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
  <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Resten finder vi ud af sammen.</p><!-- send-to-me button removed (Emil 2026-12-04) --><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="saveticket">Læg billetten i din telefon</button><button class="ghost" type="button" data-act="cal">Sæt i kalenderen</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
@@ -1155,9 +1155,9 @@ function drawPass(r,hp){
  const d=tripDates(r),mn=['','JAN','FEB','MAR'];
  const cell=(k,v,x,yy,w)=>{g.fillStyle='#7A7269';g.font='500 24px Archivo';g.fillText(k,x,yy);g.fillStyle='#151311';g.font='400 40px Archivo';return wrap(v,x,yy+54,w,50,2)};
  g.strokeStyle='rgba(21,19,17,.14)';g.lineWidth=2;g.beginPath();g.moveTo(L,y-30);g.lineTo(L+CW,y-30);g.stroke();
- const h2=CW/2-20;let y1=cell('DATO',d?`${d.a}.–${d.b}. ${mn[d.m].toLowerCase()}. ${d.y}`:r.when,L,y+30,h2);
+ const h2=CW/2-20;let y1=cell('DATOFORSLAG',d?`${d.a}.–${d.b}. ${mn[d.m].toLowerCase()}. ${d.y}`:r.when,L,y+30,h2);
  let y2=cell('DØRENE ÅBNER',(r.plan&&r.plan[0][1][1]?r.plan[0][1][1][0]:'10.00')+' lørdag',L+CW/2+20,y+30,h2);y=Math.max(y1,y2)+30;
- y1=cell('FØRSTE STOP',r.places[0].n,L,y,h2);y2=cell('PLADS',' Passagersædet',L+CW/2+20,y,h2);y=Math.max(y1,y2)+30;
+ y=cell('FØRSTE STOP',r.places[0].n,L,y,CW)+30; // PLADS field removed (Emil 2026-12-04)
  cell('ØNSKELISTE',hp.length?hp.join(', '):'Vi tager dem alle',L,y,CW);
  g.fillStyle=bg;[X,X+PW].forEach(x=>{g.beginPath();g.arc(x,cut,34,0,7);g.fill()});g.setLineDash([16,14]);g.strokeStyle='rgba(91,31,58,.45)';g.lineWidth=4;g.beginPath();g.moveTo(X+50,cut);g.lineTo(X+PW-50,cut);g.stroke();g.setLineDash([]);
  // decorative barcode
