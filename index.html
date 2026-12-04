@@ -384,7 +384,7 @@ const R=[
   p:"Et loppemarked, der flytter rundt i landet og slår sig ned i den rå godshal på Godsbanen to weekender i vinteren. Over 65 private sælgere på hver sin stand, og reglerne er klare: kun brugte ting, intet nyt og intet hjemmelavet.",
   w:"Retro, industri, møbler, tøj, smykker og keramik",addr:"Rå Hal, Godsbanen, Skovgaardsgade 3, Aarhus C",h:"Lørdag og søndag 10–16",time:"2 timer lørdag, 1 time søndag",pay:"Kontanter og MobilePay. Café og toiletter i hallen. Entré 20 kr.",
   tip:"Vi tager en hurtig runde i hele hallen klokken 10, før vi køber noget. Søndag eftermiddag er tidspunktet at prutte, for så vil sælgerne helst ikke bære tingene hjem.",next:"37 min i bil til Randers"},
- {n:"Real Retro",t:"Randers",ll:[9.98313,56.48266],img:[],me:"Her bliver bagagerummet testet. Lampen må gerne sidde på dit skød hjem.",
+ {n:"Real Retro",t:"Randers",ll:[9.98313,56.48266],img:["realretro2"],me:"Her bliver bagagerummet testet. Lampen må gerne sidde på dit skød hjem.",
   p:"Startede i 2015 med at lave lamper af gamle Nilfisk-støvsugere. I dag er det over 1.000 m² med keramik, glas, lamper, kunst og retromøbler. Christian driver stedet, og her er kun brugte ting og intet tøj, så det er turens stop for hjemmet.",
   w:"Keramik, glas, lamper og retromøbler",addr:"Brombærvej 11, Randers NV",h:"Lørdag 10–15",time:"1 time og 45 min",pay:"Kort, MobilePay og kontanter",
   tip:"Nye ting kommer på deres Facebook mandag, onsdag og fredag, så vi kigger fredag aften. Er bilen fuld, holder de et stort møbel i 7 dage mod et depositum.",next:"34 min tilbage til Aarhus"},
@@ -423,7 +423,7 @@ const R=[
   p:"Tredje generation: Fredriks farfar åbnede den første Zimmerdahl-butik i 1935. I dag er det et lille galleri ved domkirken med sølv og smykker af Wiwen Nilsson og Torun, keramik af Stig Lindberg og Berndt Friberg og glas fra Orrefors.",
   w:"Sølv, glas, keramik og lamper",addr:"Kyrkogatan 5 B, Lund",h:"Lørdag 11–15",time:"40 min",pay:"Betal med kort",
   tip:"Spørg efter Wiwen Nilssons sølv. Han var Lunds egen sølvsmed. Et lille stykke keramik er det realistiske fund.",next:"4 min til fods"},
- {n:"Fyndkällaren",t:"Drottensgatan, Lund",ll:[13.19173,55.70075],img:[],
+ {n:"Fyndkällaren",t:"Drottensgatan, Lund",ll:[13.19173,55.70075],img:["fyndkallaren"],
   p:"En kælderbutik med antikke møbler, gammelt porcelæn, sølvtøj og brugt tøj.",
   w:"Porcelæn, sølv og små møbler",addr:"Drottensgatan 2, Lund",h:"Lørdag 11–16",time:"45 min",pay:"Betal med kort",
   tip:"Vi kigger efter gammelt porcelæn og sølvtøj. Det er de små ting, der kan være i kufferten.",next:"Videre til hotellet"},
@@ -467,11 +467,11 @@ const R=[
   p:"Vintage, der bliver vejet: man vælger, lægger det på vægten og betaler pr. kilo. Butikken er sorteret efter farve og snit, med 80'er- og 90'er-jakker, denim, strik, kjoler, tørklæder og tasker.",
   w:"Jakker, kjoler, tørklæder og tasker",addr:"Beim Grünen Jäger 16, St. Pauli",h:"Lørdag 11–20",time:"1 time, plus frokost på Schulterblatt",pay:"Kort og mobilbetaling",
   tip:"Tunge ting som læder og uldfrakker gør ondt på vægten. Lette silketørklæder og bluser er de rigtige kup.",next:"15 min i bil til Barmbek"},
- {n:"Vintage Fundgrube",t:"Barmbek",ll:[10.0398,53.58003],img:[],tt:"7420809600062000416",
+ {n:"Vintage Fundgrube",t:"Barmbek",ll:[10.0398,53.58003],img:["fundgrube"],
   p:"En vintagebutik, der i virkeligheden er et indendørs loppemarked: mange små stande under ét tag. Den er varm og tør, også i februar.",
-  w:"Tøj, tasker og ting til hjemmet",addr:"Hamburger Straße 213, Barmbek",h:"Lørdag 11–19",time:"1 time",pay:"Tag kontanter med",
+  w:"Tøj, tasker og ting til hjemmet",addr:"Hamburger Straße 213, Barmbek",h:"Lørdag 11–18",time:"1 time",pay:"Tag kontanter med",
   tip:"Der er mange små stande, så vi deler os og mødes ved kassen efter en halv time med det bedste, vi hver især har fundet.",next:"25 min i bil til Altona"},
- {n:"Stilbruch",t:"Altona",ll:[9.92469,53.56558],img:[],me:"Finder du det store møbel, får vi det med hjem. Det lover jeg.",
+ {n:"Stilbruch",t:"Altona",ll:[9.92469,53.56558],img:["stilbruch3"],me:"Finder du det store møbel, får vi det med hjem. Det lover jeg.",
   p:"Byens eget genbrugsvarehus, drevet af byens renovationsselskab. Flere lastbiler om dagen kommer med ting, der ellers var endt som storskrald, og det sælges til faste, lave priser. Der dukker jævnligt teak og dansk design op.",
   w:"Retromøbler, lamper, glas og plader",addr:"Ruhrstraße 51, Bahrenfeld",h:"Lørdag 10–18",time:"1 time",pay:"Faste priser, gratis parkering",
   tip:"Vi går direkte til møbler og lamper, for de bedste ting er væk på få timer. Og vi spørger, om der lige er kommet et nyt læs.",next:"6 min i bil til Ottensen"},
@@ -618,8 +618,7 @@ function route(r){
  r.places.forEach((p,i)=>{
   const key=r.id+':'+i,on=!!st.hearts[key];
   s.push({lab:p.n,photo:1,html:`<section class="s place"><div class="pp">${p.tt?ttv(p.tt,p.n):ph(p.img[0]||'x','',0,p.n)}</div><div class="pt"><p class="lbl rv">Stop ${i+1} af ${r.places.length} · ${esc(p.t)}</p><h2 class="rv" style="--d:1">${esc(p.n)}</h2><button class="heart rv" style="--d:3" type="button" data-heart="${key}" aria-pressed="${on}">${HEART}<span>${on?'Det glæder du dig til':'Det glæder jeg mig til'}</span></button><p class="story rv" style="--d:4">${esc(p.p)}</p>
-  <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>
-  <p class="tip rv" style="--d:6"><b>Tip</b>${esc(p.tip)}</p>${miniMap(r,p,i)}</div></section>`});
+  <dl class="spec rv" style="--d:5"><dt>Gå efter</dt><dd>${esc(p.w)}</dd><dt>Åbent</dt><dd>${esc(p.h)}</dd><dt>Tid</dt><dd>${esc(p.time)}</dd><dt>Godt at vide</dt><dd>${esc(p.pay)}</dd><dt>Videre</dt><dd>${esc(p.next)}</dd></dl>${miniMap(r,p,i)}</div></section>`});
  });
  const se=r.season;
  s.push({lab:se.t,html:`<section class="s season"><div><p class="lbl rv">Årstiden</p><h2 class="rv" style="--d:1">${esc(se.t)}</h2><div class="sun rv" style="--d:2"><b>${esc(se.sun)}</b><span>${esc(se.sunl)}</span></div></div><div class="sgrid">${se.items.map(([a,b,k],j)=>`<div class="rv" style="--d:${3+j}">${k?`<div class="ph opt"><img src="${I(k)}" alt=""></div>`:''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div></section>`});
