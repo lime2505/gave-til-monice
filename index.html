@@ -397,7 +397,8 @@ a{color:inherit}
  .title .tx{padding:0 20px calc(110px + env(safe-area-inset-bottom))}
  .title .lede{font-size:15px;margin-bottom:20px}
  .specs{gap:10px 22px}
- .mapsl{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:stretch;gap:18px;padding-top:84px}
+ .mapsl{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:18px;padding-top:84px}
+ .mapsl>:last-child{order:-1} /* was column-reverse: overflow went above the scroll origin, so the stop list could not be scrolled */
  .mapsl>*{flex:none}
  .mwrap{display:block;height:auto;min-height:0}
  .mapsl .mbox{width:100%;max-height:none;aspect-ratio:auto;height:calc((100vw - 40px) / var(--ar))}
@@ -524,8 +525,9 @@ a{color:inherit}
 .gift .tag,.gift .mbox{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.drop{opacity:1}.s.on .drop,.s.on .drive .car{animation:none}}
 @media (max-width:820px){
- .s.title.gift{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:80px 22px calc(120px + env(safe-area-inset-bottom))}
- .tstack{min-height:46vh;width:100%}
+ .s.title.gift{display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:80px 22px calc(120px + env(safe-area-inset-bottom))}
+ .tstack{min-height:46vh;width:100%;order:-1;flex:none}
+ .s.title.gift>.tx{flex:none}
  .tstack>.polf{width:52vw}
  .tstack>.polf:nth-last-child(3),.tstack>.polf:nth-last-child(2){width:38vw}
  .s.title.gift h1{font-size:44px}
@@ -715,11 +717,11 @@ const R=[
  {n:"Zimmerdahl Antiques",t:"Ved domkirken, Lund",ll:[13.19241,55.70377],img:["zimmerdahl"],
   p:"En lille antikbutik ved domkirken med svensk sølv, keramik og glas. Familien har haft butik siden 1935.",
   w:"Sølv, glas, keramik og lamper",addr:"Kyrkogatan 5 B, Lund",h:"Lørdag 11–15",time:"40 min",pay:"Betal med kort",
-  tip:"Spørg efter Wiwen Nilssons sølv. Han var Lunds egen sølvsmed. Et lille stykke keramik er det realistiske fund.",next:"4 min til fods"},
+  tip:"Spørg efter Wiwen Nilssons sølv. Han var Lunds egen sølvsmed. Et lille stykke keramik er det realistiske fund.",next:"4 min til fods til Fyndkällaren"},
  {n:"Fyndkällaren",t:"Drottensgatan, Lund",ll:[13.19173,55.70075],img:["fyndkallaren"],
   p:"En kælderbutik med antikke møbler, gammelt porcelæn, sølvtøj og brugt tøj.",
   w:"Porcelæn, sølv og små møbler",addr:"Drottensgatan 2, Lund",h:"Lørdag 11–16",time:"45 min",pay:"Betal med kort",
-  tip:"Vi kigger efter gammelt porcelæn og sølvtøj. Det er de små ting, der kan være i kufferten.",next:"Videre til hotellet"},
+  tip:"Vi kigger efter gammelt porcelæn og sølvtøj. Det er de små ting, der kan være i kufferten.",next:"Til hotellet"},
  {n:"Reformfurniture",t:"Trollebergs Gård, Lund",ll:[13.14211,55.70121],img:["reform"],
   p:"Skandinaviske møbler og lamper fra 50'erne og 60'erne på en gammel gård lige uden for Lund.",
   w:"Lamper, glas, tekstiler og møbler",addr:"Trollebergsvägen 102, Lund",h:"Lørdag og søndag 11–16",time:"1 time og 15 min",pay:"Betal med kort",
@@ -745,8 +747,8 @@ const R=[
   {n:"Mayfair Hotel Tunneln",img:"tunneln",ll:[13.00143,55.60715],d:"I Malmös ældste hus fra 1307. Morgenmaden bliver serveret i den middelalderlige hvælvede kælder.",has:["Fra 1307","Hvælvet kælder","Morgenmad"]}]},
 
 {id:"hamburg",no:"03",tone:"Tyskland",n:"Hamborg ved Elben",kick:"Rute 03 · Hamborg",cover:"flohschanze",panel:"by-hamburg",
- short:"Byens kultloppemarked, vintage solgt pr. kilo og Valentinsdag ved Elben.",
- lede:"Mest storby af de tre. Loppemarked og kilovintage i Schanze, møbler i Altona, vafler i Ottensen, antikviteter i et fredet hus ved Elben og et søndagsloppemarked i en gammel fabrik ved kanalen. Og valentinsdag med dig.",
+ short:"Hamborgs kultloppemarked, vintage solgt pr. kilo og Valentinsdag ved Elben.",
+ lede:"Mest storby af de tre. Loppemarked og kilovintage i Schanze, en fundgrube i Barmbek og møbler i Altona. Og valentinsdag med dig.",
  facts:[["Hvornår","13.–14. februar, valentinsweekenden"],["Køretid","5 timer med færgen"],["Mest","Tøj og fund"],["Stop","5 steder"]],
  when:"13.–14. februar 2027, valentinsweekenden",
  maps:[{m:"hamburg",t:"Ruten",sub:"Fra Schanze over Barmbek og ud til Elben"}],
@@ -754,9 +756,9 @@ const R=[
  pois:[{n:"Die kleine Konditorei",k:"Franzbrötchen",ll:[9.95603,53.57908]},{n:"Strandperle",k:"Solnedgang",ll:[9.9055,53.54446]}],
  places:[
  {n:"Flohmarkt Flohschanze",t:"Karolinenviertel",ll:[9.96783,53.55808],img:["flohschanze"],me:"Vi skal være der tidligt. Jeg sørger for kaffen, du sørger for at prutte.",
-  p:"Hamborgs kultloppemarked på pladsen foran den gamle kvæghal ved Feldstraße. Kun brugte ting fra folks egne kældre: tøj, plader, lamper, porcelæn, retromøbler og kitsch. Små ting koster et par euro, og man forventes at prutte.",
+  p:"Hamborgs kultloppemarked på pladsen foran den gamle kvæghal ved Feldstraße. Kun brugte ting fra folks egne kældre: tøj, plader, lamper, porcelæn, retromøbler og kitsch. Små ting koster et par euro, og det er helt normalt at prutte.",
   w:"Lamper, porcelæn, tøj og møbler",addr:"Neuer Kamp 30, St. Pauli",h:"Hver lørdag 8–16, også i frostvejr",time:"1½ time",pay:"Kontanter i småsedler",
-  tip:"Vi går yderringen først. Bagefter varmer vi os i caféen i det gamle portnerhus, og Marktstraße lige ved siden af har små vintagebutikker.",next:"8 min til fods"},
+  tip:"Vi går yderringen først. Bagefter varmer vi os i caféen i det gamle portnerhus, og Marktstraße lige ved siden af har små vintagebutikker.",next:"8 min til fods til Picknweight"},
  {n:"Picknweight",t:"Schanzenviertel",ll:[9.96313,53.55813],img:["pnw"],me:"Du vejer, jeg betaler.",
   p:"Vintage, der bliver vejet: man vælger, lægger det på vægten og betaler pr. kilo. Butikken er sorteret efter farve og snit, med 80'er- og 90'er-jakker, denim, strik, kjoler, tørklæder og tasker.",
   w:"Jakker, kjoler, tørklæder og tasker",addr:"Beim Grünen Jäger 16, St. Pauli",h:"Lørdag 11–20",time:"1 time, plus frokost på Schulterblatt",pay:"Kort og mobilbetaling",
@@ -1032,7 +1034,7 @@ function intro(){
  return [
  {lab:"Start",nav:false,html:`<section class="s gift cover${opened?' open':''}"><div class="paper" aria-hidden="${opened}"><div class="pl"></div><div class="pr"></div><div class="twine h"></div><div class="twine v"></div><button class="seal" type="button" data-act="unwrap" aria-label="Åbn gaven til Monice"><svg class="bow" viewBox="0 0 240 160" aria-hidden="true"><defs><linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".38" stop-color="#f0e1c4"/><stop offset=".72" stop-color="#d6bd94"/><stop offset="1" stop-color="#b3946a"/></linearGradient><linearGradient id="satd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9c29b"/><stop offset="1" stop-color="#8d6f4b"/></linearGradient><linearGradient id="satk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6e6"/><stop offset=".55" stop-color="#e2cca6"/><stop offset="1" stop-color="#a88a60"/></linearGradient></defs><g id="bwL"><path d="M116 70C90 30 52 24 42 40c-8 15 28 33 74 34z" fill="url(#satd)"/><path d="M112 82c-8 24-19 46-31 70l12-5 6 12c8-25 17-50 25-76z" fill="url(#satd)" stroke="#8d6f4b" stroke-width=".6"/><path d="M114 72C84 22 24 16 14 51c-7 29 42 41 100 27z" fill="url(#sat)" stroke="#a5875c" stroke-width=".8"/><path d="M114 74c-34-15-68-16-86-8 22 12 56 14 86 12z" fill="#8d6f4b" fill-opacity=".45"/><path d="M98 58C80 38 48 30 30 42" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/></g><use href="#bwL" transform="translate(240 0) scale(-1 1)"/><path d="M105 60q15-7 30 0 5 13 0 27-15 7-30 0-5-14 0-27z" fill="url(#satk)" stroke="#a5875c" stroke-width=".8"/><path d="M111 63q-3 10 0 21M129 63q3 10 0 21" fill="none" stroke="#a5875c" stroke-opacity=".55" stroke-width="1"/></svg><span class="string"></span><span class="card"><span class="hole"></span><b>Til Monice</b><svg class="hh" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C12 26 3 20 3.5 11.5 4 5 10 2.5 14.5 4.5c3 1.3 4.6 4 5.4 6.2.9-2.6 2.9-5.6 6.4-6.7 5-1.6 10.3 1.6 10.2 8C36.3 21 27 27 20.5 33.5" fill="#a3274a" fill-opacity=".9" stroke="#7d1b38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button><p class="sealhint">Tryk på kortet for at åbne</p></div>
   <div class="col">${sc.map(([k,x,y,w],i)=>`<div class="ph" style="--x:${x};--y:${y};--w:${w};--i:${i}"><img src="${I(k)}" alt=""></div>`).join('')}</div>
-  <div class="cv"><p class="hand rv" style="--d:1">Tillykke, skat <svg class="hh" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C12 26 3 20 3.5 11.5 4 5 10 2.5 14.5 4.5c3 1.3 4.6 4 5.4 6.2.9-2.6 2.9-5.6 6.4-6.7 5-1.6 10.3 1.6 10.2 8C36.3 21 27 27 20.5 33.5" fill="#a3274a" fill-opacity=".9" stroke="#7d1b38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p><h1 class="wm rv" style="--d:2">vintage<br>shopping<br><i>for os to</i></h1><p class="sub rv" style="--d:3">Dig og mig, en weekend på loppemarkeder, antikgårde og i vintagebutikker.</p><button class="go rv" style="--d:4" type="button" data-act="next">Se din gave, skat</button></div></section>`},
+  <div class="cv"><p class="hand rv" style="--d:1">Tillykke, skat <svg class="hh" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33C12 26 3 20 3.5 11.5 4 5 10 2.5 14.5 4.5c3 1.3 4.6 4 5.4 6.2.9-2.6 2.9-5.6 6.4-6.7 5-1.6 10.3 1.6 10.2 8C36.3 21 27 27 20.5 33.5" fill="#a3274a" fill-opacity=".9" stroke="#7d1b38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></p><h1 class="wm rv" style="--d:2">vintage<br>shopping<br><i>for os to</i></h1><p class="sub rv" style="--d:3">Dig og mig, en weekend på loppemarkeder, antikgårde og i vintagebutikker.</p><button class="go rv" style="--d:4" type="button" data-act="next">Se din gave</button></div></section>`},
  Object.assign(tripSlide(),{dark:1}),
  Object.assign(mapSlide(),{dark:1})];
 }
@@ -1077,7 +1079,7 @@ function done(){
  const s=r.stays[st.pick.s];
  const hp=r.places.filter((x,i)=>st.hearts[r.id+':'+i]);
  const hs=hp.map(x=>x.n);
- return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Forslag til dato</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
+ return [{lab:"Din billet",nav:false,dark:1,html:`<section class="s done gift"><div><div class="ticket"><div class="tk"><p class="lbl">Billet til to</p><h2>${esc(r.n)}</h2><dl><dt>Dato</dt><dd>${esc(r.when)}</dd>${s?`<dt>Vi sover på</dt><dd>${esc(s.n)}</dd>`:''}<dt>Første stop</dt><dd>${esc(r.places[0].n)}</dd><dt>Ønskeliste</dt><dd>${hs.length?esc(hs.join(', ')):'Vi tager dem alle'}</dd></dl></div><div class="stub"><span>for os to · 2027</span></div><div class="stamp" aria-hidden="true">Aftalt</div></div>
  ${hp.filter(x=>x.img.length).length?`<div class="pola">${hp.filter(x=>x.img.length).slice(0,4).map((x,j)=>`<figure style="--r:${[-5,4,-3,6][j]}deg;--j:${j}"><img src="${I(x.img[0])}" alt=""><figcaption>${esc(x.n)}</figcaption></figure>`).join('')}</div>`:''}</div>
  <div><p class="lbl rv" style="--d:3">Det er besluttet</p><p class="fin rv" style="--d:4">Så tager vi afsted.</p><p class="msg rv" style="--d:5">Resten finder vi ud af sammen.</p><!-- send-to-me button removed (Emil 2026-12-04) --><div class="acts rv" style="--d:6"><button class="go" type="button" data-act="saveticket">Læg billetten i din telefon</button><button class="ghost" type="button" data-act="cal">Sæt i kalenderen</button></div><div class="links rv" style="--d:7">${s?'<button type="button" data-act="restay">Se hotelforslagene</button>':''}<button type="button" data-act="routes">Se de andre ruter</button></div></div></section>`,
  msg:`Jeg har valgt! ${r.n}${s?`, og vi sover på ${s.n}`:''}.${hs.length?` Jeg glæder mig mest til ${hs.join(', ')}.`:''}`}];
